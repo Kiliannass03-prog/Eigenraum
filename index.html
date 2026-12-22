@@ -24,7 +24,7 @@
 .goal-insight{padding:16px;border:1px solid var(--line);border-radius:14px;background:#fafbf8;min-width:0;overflow-wrap:anywhere}.rank{width:28px;height:28px;display:grid;place-items:center;flex:none;border-radius:9px;background:var(--accent2);color:var(--accent);font-weight:750}.goal-insight .meta{font-size:12px}.goal-insight .card-head{margin-bottom:8px}#assistantSources:empty{display:none}.chat-answer{line-height:1.55}.goal-insight .item .btn,.list .item .btn{flex:none;padding:7px 10px;min-height:36px;font-size:12px}@media(max-width:660px){.goal-insight{padding:12px}.goal-insight .item{padding:9px}.goal-insight .item .btn{padding:5px 8px}}
 
 .chat-layout{display:grid;gap:14px}.chat-history{display:flex;flex-direction:column;gap:14px;max-height:430px;min-height:180px;overflow:auto;overscroll-behavior:contain;padding:7px 3px 12px}.chat-message{display:grid;gap:4px;max-width:92%;min-width:0}.chat-user{align-self:flex-end}.chat-bot{align-self:flex-start}.chat-who{font-size:11px;font-weight:700;color:var(--muted);padding:0 6px}.chat-user .chat-who{text-align:right}.chat-bubble{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;border-radius:15px 15px 15px 5px;padding:12px 15px;background:#edf3ed}.chat-user .chat-bubble{background:#1b5446;color:white;border-radius:15px 15px 5px 15px}.chat-welcome{display:grid;gap:9px;text-align:center;justify-items:center;padding:22px 10px}.chat-icon{background:var(--accent2);color:var(--accent);border-radius:18px;width:54px;height:54px;font-size:26px;display:grid;place-items:center}.example-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}.chat-input{flex-direction:row}.chat-input input{min-height:48px}.chat-input button{min-width:76px}.chat-draft{padding:14px;background:#f8faf5;border:1px solid #cdddce;border-radius:13px;overflow-wrap:anywhere;display:grid;gap:9px}.chat-draft .card-head{margin:0}.chat-draft .detail{white-space:pre-wrap;font-size:13px;color:var(--muted)}@media(max-width:660px){.chat-history{max-height:360px}.chat-message{max-width:94%}.chat-input input{font-size:16px}.chat-input button{min-width:65px;padding:8px 11px}}
-</style>
+.voice-box{margin:0 0 16px;padding:12px 15px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}.voice-box summary{cursor:pointer;color:var(--accent);font-weight:700}.voice-box[open] summary{margin-bottom:12px}.voice-box select{max-width:100%;padding:7px}.voice-box input{font-size:16px}</style>
 </head>
 <body spellcheck="false">
 <section class="auth" id="auth">
@@ -34,7 +34,7 @@
 <div id="app" class="layout" hidden>
  <aside class="sidebar" id="sidebar"><div class="brand"><div class="brandmark"><span>e</span></div> Eigenraum</div><nav class="nav" id="nav" aria-label="Hauptnavigation"></nav><div class="sidelow"><div class="privacy-chip"><span class="dot"></span> Verschlüsselter Tresor · lokal</div><button class="side-lock" id="sideLock">Tresor sperren</button></div></aside>
  <div class="scrim" id="scrim"></div>
- <main class="main"><header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="iconbtn mobile-menu" id="menuToggle" aria-label="Menü öffnen">☰</button><div><div class="eyebrow" id="sectionLabel"></div><div class="date muted" id="dateLabel"></div></div></div><div class="right"><span class="badge"><span class="dot"></span> Daten lokal</span><button class="avatar" id="avatar" aria-label="Profil öffnen">E</button><button class="iconbtn" id="topLock" aria-label="Tresor sperren" title="Sperren">⚿</button></div></header><div id="view"></div></main>
+ <main class="main"><header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="iconbtn mobile-menu" id="menuToggle" aria-label="Menü öffnen">☰</button><div><div class="eyebrow" id="sectionLabel"></div><div class="date muted" id="dateLabel"></div></div></div><div class="right"><span class="badge"><span class="dot"></span> Daten lokal</span><button class="avatar" id="avatar" aria-label="Profil öffnen">E</button><button class="iconbtn" id="topLock" aria-label="Tresor sperren" title="Sperren">⚿</button></div></header><div id="globalVoice"></div><div id="view"></div></main>
  <nav class="mobilebar" id="mobilebar" aria-label="Mobile Navigation"></nav>
 </div>
 <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="card-head"><h2 id="modalTitle"></h2><button class="iconbtn" id="modalClose" aria-label="Schließen">×</button></div><div id="modalBody"></div></section></div>
@@ -94,7 +94,7 @@ function save(){if(!vault||!cryptoKey||!record)return Promise.resolve(false);con
 function toast(msg,error=false){clearTimeout(toastTimer);$("toast").textContent=msg;$("toast").className="toast"+(error?" error":"");$("toast").hidden=false;toastTimer=setTimeout(()=>$("toast").hidden=true,4200)}
 function resetTimer(){if(!vault||locking)return;clearTimeout(inactivityTimer);inactivityTimer=setTimeout(()=>lock(),600000)}
 for(const ev of ["pointerdown","keydown","touchstart"])document.addEventListener(ev,resetTimer,{passive:true});
-function showAuth(){
+function showAuth(){stopVoice();if($("globalVoice"))$("globalVoice").innerHTML="";
  $("app").hidden=true;$("auth").hidden=false;$("view").innerHTML="";$("modalBackdrop").hidden=true;$("modalBody").innerHTML="";$("toast").hidden=true;resetConversation();
  const exists=!!appStorage();
  if(!globalThis.crypto?.subtle||!canUseStorage()){
@@ -109,7 +109,7 @@ function showAuth(){
  }catch(err){vault=null;cryptoKey=null;record=null;error.textContent=exists?"Entsperren fehlgeschlagen. Prüfe dein Passwort oder deine Tresordatei.":err.message||"Einrichtung fehlgeschlagen.";error.hidden=false;b.disabled=false;b.textContent=exists?"Tresor entsperren":"Privaten Tresor erstellen"}
  });$("importAuth").onclick=()=>openImport();
 }
-async function lock(){if(!vault||locking)return;locking=true;$("app").inert=true;closeModal();clearTimeout(inactivityTimer);await saving;if(saveFailure){locking=false;$("app").inert=false;toast("Deine letzte Änderung ist noch nicht gespeichert. Bitte exportiere eine Sicherung.",true);resetTimer();return}vault=null;cryptoKey=null;record=null;route="home";filter="open";locking=false;closeDrawer();showAuth()}
+async function lock(){stopVoice();if(!vault||locking)return;locking=true;$("app").inert=true;closeModal();clearTimeout(inactivityTimer);await saving;if(saveFailure){locking=false;$("app").inert=false;toast("Deine letzte Änderung ist noch nicht gespeichert. Bitte exportiere eine Sicherung.",true);resetTimer();return}vault=null;cryptoKey=null;record=null;route="home";filter="open";locking=false;closeDrawer();showAuth()}
 function showApp(){if(!vault)return;resetConversation();saveFailure=false;$("auth").hidden=true;$("authBox").innerHTML="";$("app").hidden=false;$("app").inert=false;route="home";renderNav();render();resetTimer()}
 const pages=[
  ["home","⌂","Übersicht"],["profile","◉","Mein Profil"],["tasks","✓","Aufgaben"],["goals","◎","Ziele"],["skills","✳","Fähigkeiten"],["notes","▤","Notizen"],["finance","€","Finanzen"],["connections","↔","Vernetzung"],["devices","⌁","Geräte"],["assistant","✦","Kompass"],["settings","⚙","Einstellungen"]
@@ -122,7 +122,7 @@ function renderNav(){
 function openDrawer(){$("sidebar").classList.add("open");$("scrim").classList.add("open")}
 function closeDrawer(){$("sidebar").classList.remove("open");$("scrim").classList.remove("open")}
 $("menuToggle").onclick=openDrawer;$("scrim").onclick=closeDrawer;$("sideLock").onclick=lock;$("topLock").onclick=lock;$("avatar").onclick=()=>navigate("profile");
-function navigate(id){if(!vault||!pages.some(p=>p[0]===id))return;route=id;closeDrawer();renderNav();render();window.scrollTo(0,0)}
+function navigate(id){stopVoice();if(!vault||!pages.some(p=>p[0]===id))return;route=id;closeDrawer();renderNav();render();window.scrollTo(0,0)}
 function pagehead(title,sub,action=""){return '<div class="pagehead"><div><h1>'+title+'</h1><p>'+sub+'</p></div>'+action+'</div>'}
 function button(label,act,cls="btn"){return '<button class="'+cls+'" data-act="'+act+'">'+label+'</button>'}
 function empty(text,act,label){return '<div class="empty"><span class="glyph" aria-hidden="true">＋</span><span>'+text+'</span>'+(act?button(label,act,"btn secondary"):"")+'</div>'}
@@ -163,16 +163,124 @@ function render(){
  }else if(route==="assistant"){
  html=compassPage();
  }else if(route==="settings"){
- html=pagehead("Einstellungen","Eigenraum 0.3 · Sicherheit und Datenkontrolle")+'<div class="grid">'+card("Sicherheit",'<div class="setting-row"><div><strong>Lokaler Tresor</strong><p class="muted">AES-256-GCM · Passwortableitung PBKDF2</p></div><span class="yn">Aktiv</span></div><div class="setting-row"><div><strong>Automatische Sperre</strong><p class="muted">Nach 10 Minuten ohne Interaktion.</p></div><span class="yn">Aktiv</span></div><div class="setting-row"><div><strong>Externe Datenübertragung</strong><p class="muted">Die App ruft keine Daten- oder KI-Schnittstellen auf.</p></div><span class="yn">Deaktiviert</span></div><div class="setting-row"><div><strong>Jetzt sperren</strong><p class="muted">Entfernt die entschlüsselten Daten aus der sichtbaren App.</p></div>'+button("Sperren","lock","btn secondary")+'</div>',"","span12")+card("Deine Daten",'<div class="setting-row"><div><strong>Verschlüsselte Sicherung</strong><p class="muted">Datei aufbewahren. Zum Öffnen ist das Tresor-Passwort erforderlich.</p></div>'+button("Exportieren","backup","btn secondary")+'</div><div class="setting-row"><div><strong>Tresor wiederherstellen</strong><p class="muted">Eine Sicherung öffnen. Nach Prüfung ersetzt sie den aktuellen Tresor.</p></div>'+button("Importieren","import","btn outline")+'</div><div class="notice warn" style="margin-top:14px">Browserdaten können vom Betriebssystem oder Browser gelöscht werden. Erstelle regelmäßig Sicherungen. Diese Software ist eine erste, noch nicht extern sicherheitsgeprüfte Version.</div>',"","span12")+card("Tresor löschen",'<div class="setting-row"><div><strong>Alle Daten dieses App-Tresors entfernen</strong><p class="muted">Nicht rückgängig zu machen. Externe Sicherungen bleiben erhalten.</p></div>'+button("Löschen","delete-vault","btn danger")+'</div>',"","span12")+'</div>';
+ html=pagehead("Einstellungen","Eigenraum 0.4 · Sicherheit und Datenkontrolle")+'<div class="grid">'+card("Sicherheit",'<div class="setting-row"><div><strong>Lokaler Tresor</strong><p class="muted">AES-256-GCM · Passwortableitung PBKDF2</p></div><span class="yn">Aktiv</span></div><div class="setting-row"><div><strong>Automatische Sperre</strong><p class="muted">Nach 10 Minuten ohne Interaktion.</p></div><span class="yn">Aktiv</span></div><div class="setting-row"><div><strong>Externe Datenübertragung</strong><p class="muted">Die App ruft keine Daten- oder KI-Schnittstellen auf.</p></div><span class="yn">Deaktiviert</span></div><div class="setting-row"><div><strong>Jetzt sperren</strong><p class="muted">Entfernt die entschlüsselten Daten aus der sichtbaren App.</p></div>'+button("Sperren","lock","btn secondary")+'</div>',"","span12")+card("Deine Daten",'<div class="setting-row"><div><strong>Verschlüsselte Sicherung</strong><p class="muted">Datei aufbewahren. Zum Öffnen ist das Tresor-Passwort erforderlich.</p></div>'+button("Exportieren","backup","btn secondary")+'</div><div class="setting-row"><div><strong>Tresor wiederherstellen</strong><p class="muted">Eine Sicherung öffnen. Nach Prüfung ersetzt sie den aktuellen Tresor.</p></div>'+button("Importieren","import","btn outline")+'</div><div class="notice warn" style="margin-top:14px">Browserdaten können vom Betriebssystem oder Browser gelöscht werden. Erstelle regelmäßig Sicherungen. Diese Software ist eine erste, noch nicht extern sicherheitsgeprüfte Version.</div>',"","span12")+card("Tresor löschen",'<div class="setting-row"><div><strong>Alle Daten dieses App-Tresors entfernen</strong><p class="muted">Nicht rückgängig zu machen. Externe Sicherungen bleiben erhalten.</p></div>'+button("Löschen","delete-vault","btn danger")+'</div>',"","span12")+'</div>';
  }
  $("view").innerHTML=html;bindView();if(route==="assistant"&&$("chatHistory"))$("chatHistory").scrollTop=$("chatHistory").scrollHeight;
 }
 function field(name,label,value="",type="text",extra=""){return '<div class="field"><label for="'+name+'">'+label+'</label><input id="'+name+'" name="'+name+'" type="'+type+'" value="'+esc(value)+'" maxlength="160" '+extra+'></div>'}
 function area(name,label,value="",req=false){return '<div class="field full"><label for="'+name+'">'+label+'</label><textarea id="'+name+'" name="'+name+'" maxlength="10000" '+(req?"required":"")+'>'+esc(value)+'</textarea></div>'}
 function select(name,label,options,value=""){return '<div class="field"><label for="'+name+'">'+label+'</label><select name="'+name+'" id="'+name+'">'+options.map(o=>{let [k,t]=Array.isArray(o)?o:[o,o];return '<option value="'+esc(k)+'" '+(k===value?"selected":"")+'>'+esc(t)+'</option>'}).join("")+'</select></div>'}
+// Recognition and playback must use on-device processing.
+let activeRecognition=null, speakingEnabled=true;
+const normalizeVoice=value=>String(value).trim().toLocaleLowerCase("de").replace(/[.!?]+$/,"").trim();
+const voiceDestinations={übersicht:"home",startseite:"home",profil:"profile","mein profil":"profile",aufgaben:"tasks",ziele:"goals",fähigkeiten:"skills",notizen:"notes",rezepte:"notes",finanzen:"finance",vernetzung:"connections",geräte:"devices",kompass:"assistant",einstellungen:"settings"};
+function voiceRoute(text){
+ const match=normalizeVoice(text).match(/^(?:bitte )?(?:geh(?:e)?|wechsel(?:e)?|wechsle|öffne|öffnen|navigiere|zeige)(?: mir)?\s+(?:(?:auf|zu|zur|zum|in|den bereich|die|das|der|meine|meinen)\s+)*(.+?)\s*$/);
+ return match?voiceDestinations[match[1]]:undefined;
+}
+function spokenNumber(text){
+ const s=normalizeVoice(text).replace(/\s*(euro|prozent|%)$/,"").replace(",",".");
+ return /^-?\d+(?:\.\d+)?$/.test(s)?s:null;
+}
+function stopVoice(){
+ if(activeRecognition){const old=activeRecognition;activeRecognition=null;old.onend=null;old.onresult=null;old.onerror=null;try{old.abort()}catch{}}
+ globalThis.speechSynthesis?.cancel();
+}
+function speakReply(message){
+ const synth=globalThis.speechSynthesis;
+ if(!vault||!speakingEnabled||!synth||!globalThis.SpeechSynthesisUtterance)return false;
+ const voice=synth.getVoices().find(v=>v.localService&&/^de(?:-|_|$)/i.test(v.lang));
+ if(!voice)return false;
+ synth.cancel();const reply=new SpeechSynthesisUtterance(message.slice(0,1200));reply.voice=voice;reply.lang=voice.lang;synth.speak(reply);return true;
+}
+function localRecognizer(){
+ try{
+  const Engine=globalThis.SpeechRecognition||globalThis.webkitSpeechRecognition;
+  if(!Engine)return null;
+  const engine=new Engine();
+  if(!("processLocally" in engine))return null;
+  engine.processLocally=true;
+  if(engine.processLocally!==true)return null;
+  engine.lang="de-DE";engine.continuous=false;engine.interimResults=false;return engine;
+ }catch{return null}
+}
+function voicePanel(mode){
+ const formMode=mode==="fields";
+ return '<details class="voice-box"><summary>'+ (formMode?"Felder diktieren":"Mit Kompass sprechen")+'</summary><div class="stack"><small>'+ (formMode?"Wähle ein Feld und sprich seinen Inhalt. Prüfe danach den Eintrag und tippe auf Speichern.":"Sag zum Beispiel „Geh auf Ziele“, „Neue Buchung“ oder „Was ist heute wichtig?“")+'</small>'+(formMode?'<label>Feld <select data-voice-field></select></label>':'')+'<div class="inputrow"><input data-voice-text maxlength="10000" autocomplete="off" spellcheck="false" aria-label="Spracheingabe oder Text" placeholder="Sprechen oder Text eingeben"><button type="button" class="btn secondary" data-voice-send>Übernehmen</button></div><div class="actions"><button type="button" class="btn" data-voice-mic>Sprechen</button><button type="button" class="btn outline" data-voice-mute></button></div><small data-voice-status role="status"></small></div></details>';
+}
+function setSpokenField(field,text){
+ const value=text.trim(), key=normalizeVoice(value);
+ if(!value)return "Bitte gib einen Wert ein.";
+ if(field.tagName==="SELECT"){
+  const option=Array.from(field.options).find(o=>normalizeVoice(o.text)===key||normalizeVoice(o.value)===key);
+  if(!option)return "Verfügbare Werte: "+Array.from(field.options,o=>o.text).join(", ");
+  field.value=option.value;
+ }else if(field.type==="checkbox"){
+  if(!["ja","nein","an","aus"].includes(key))return "Bitte sage Ja oder Nein.";
+  field.checked=["ja","an"].includes(key);
+ }else if(field.type==="date"){
+  const date=datePhrase(value);if(!date||date.value===null)return "Bitte nenne ein Datum, zum Beispiel morgen oder 15.01.2027.";
+  field.value=date.value;
+ }else if(field.type==="number"){
+  const number=spokenNumber(value);if(number===null)return "Bitte gib eine Zahl in Ziffern ein, zum Beispiel 25,50.";
+  field.value=number;
+ }else field.value=field.maxLength>0?value.slice(0,field.maxLength):value;
+ field.dispatchEvent(new Event("input",{bubbles:true}));field.dispatchEvent(new Event("change",{bubbles:true}));
+ return "";
+}
+function voiceCommand(text){
+ const destination=voiceRoute(text);
+ if(destination){navigate(destination);return pages.find(p=>p[0]===destination)[2]+" geöffnet."}
+ const types={"aufgabe":"task","ziel":"goal","notiz":"note","rezept":"note","buchung":"finance","einnahme":"finance","ausgabe":"finance","fähigkeit":"skill","gerät":"device"};
+ const creation=normalizeVoice(text).match(/^(?:neue[sr]?|erstelle (?:eine?n?|mir eine?n?)) (aufgabe|ziel|notiz|rezept|buchung|einnahme|ausgabe|fähigkeit|gerät)$/);
+ if(creation){const name=creation[1];edit(types[name],null,name==="rezept"?{category:"Rezepte"}:name==="einnahme"?{type:"income"}:{});const panel=$("modalBody").querySelector(".voice-box");if(panel)panel.open=true;return configs[types[name]].label+" geöffnet. Wähle das Feld zum Diktieren."}
+ if(/^(zurück|zurück zur übersicht)$/.test(normalizeVoice(text))){navigate("home");return "Übersicht geöffnet."}
+ if(route!=="assistant")navigate("assistant");
+ answer(text);return currentAssistantAnswer;
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopVoice()});
+function attachVoice(box,form=null){
+ if(!box||box.dataset.ready)return;box.dataset.ready="1";
+ const input=box.querySelector("[data-voice-text]"),status=box.querySelector("[data-voice-status]"),mic=box.querySelector("[data-voice-mic]"),mute=box.querySelector("[data-voice-mute]"),selector=box.querySelector("[data-voice-field]");
+ const fields=form?Array.from(form.elements).filter(f=>f.name&&["INPUT","TEXTAREA","SELECT"].includes(f.tagName)&&f.type!=="password"):[];
+ fields.forEach((f,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=f.labels?.[0]?.textContent.trim()||f.name;selector.append(o)});
+ function updateMute(){mute.textContent=speakingEnabled?"Vorlesen aus":"Vorlesen an"}
+ mute.onclick=()=>{speakingEnabled=!speakingEnabled;globalThis.speechSynthesis?.cancel();document.querySelectorAll("[data-voice-mute]").forEach(b=>b.textContent=speakingEnabled?"Vorlesen aus":"Vorlesen an")};updateMute();
+ const fallback="Hier ist keine lokale deutsche Spracherkennung verfügbar. Bei lokal eingerichtetem Tastaturdiktat kannst du das Mikrofon der Tastatur nutzen und auf Übernehmen tippen.";
+ if(!localRecognizer()){mic.disabled=true;status.textContent=fallback}
+ function submit(){
+  if(!vault||locking||!box.isConnected||!input.value.trim())return;
+  let reply;
+  if(form){
+   const f=fields[Number(selector.value)];if(!f)return;
+   const error=setSpokenField(f,input.value);if(error){status.textContent=error;speakReply(error);return}
+   const next=Number(selector.value)+1;
+   if(next<fields.length){selector.selectedIndex=next;reply="Übernommen. Nächstes Feld: "+selector.selectedOptions[0].textContent}else reply="Übernommen. Bitte prüfe deine Angaben und speichere den Eintrag.";
+  }else reply=voiceCommand(input.value.trim());
+  input.value="";const spoken=speakReply(reply);
+  status.textContent=reply+(speakingEnabled&&!spoken?" · Keine lokale deutsche Vorlesestimme verfügbar.":"");
+  if(!box.isConnected||(!form&&!$("modalBackdrop").hidden))toast(reply.slice(0,150));
+ }
+ box.querySelector("[data-voice-send]").onclick=submit;
+ input.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();submit()}};
+ box.ontoggle=()=>{if(!box.open)stopVoice();else globalThis.speechSynthesis?.getVoices()};
+ mic.onclick=()=>{
+  if(activeRecognition){stopVoice();status.textContent="Aufnahme beendet.";return}
+  stopVoice();const engine=localRecognizer();if(!engine){status.textContent=fallback;return}
+  activeRecognition=engine;status.textContent="Ich höre zu …";
+  engine.onresult=e=>{if(activeRecognition!==engine||!vault||locking||!box.isConnected||!box.open)return;input.value=e.results[0][0].transcript;stopVoice();submit()};
+  engine.onerror=e=>{if(activeRecognition!==engine)return;activeRecognition=null;status.textContent=e.error==="not-allowed"?"Mikrofonzugriff wurde abgelehnt.":fallback};
+  engine.onend=()=>{if(activeRecognition===engine){activeRecognition=null;status.textContent="Aufnahme beendet."}};
+  try{engine.start()}catch{activeRecognition=null;status.textContent=fallback}
+ };
+}
 function bindView(){
+ const host=$("globalVoice");
+ if(host&&host.querySelector&&!host.querySelector(".voice-box")){host.innerHTML=voicePanel("commands");attachVoice(host.querySelector(".voice-box"))}
+ const profile=$("profileForm");if(profile?.insertAdjacentHTML){profile.insertAdjacentHTML("beforebegin",voicePanel("fields"));attachVoice(profile.previousElementSibling,profile)}
+
  if($("profileForm"))$("profileForm").onsubmit=async e=>{e.preventDefault();Object.assign(vault.profile,Object.fromEntries(new FormData(e.target)));if(await save()){render();toast("Profil lokal gespeichert.")}};
- if($("assistantForm"))$("assistantForm").onsubmit=e=>{e.preventDefault();answer($("assistantInput").value)};
+ if($("assistantForm"))$("assistantForm").onsubmit=e=>{e.preventDefault();const q=$("assistantInput").value;if(voiceRoute(q)){voiceCommand(q)}else{answer(q)}};
  if($("shareForm")){
  const f=$("shareForm");const update=()=>{const fields=new FormData(f).getAll("share"),obj=buildCard(fields);$("sharePreview").textContent=Object.keys(obj).length?JSON.stringify(obj,null,2):"Noch keine Angaben ausgewählt oder vorhanden.";$("shareSubmit").disabled=!$("shareConsent").checked||Object.keys(obj).length===0};f.addEventListener("change",update);f.onsubmit=async e=>{e.preventDefault();const fields=new FormData(f).getAll("share"),obj=buildCard(fields);if(! $("shareConsent").checked||!Object.keys(obj).length)return;const labels={name:"Name",occupation:"Beruf",location:"Region",skills:"Fähigkeiten"};download(JSON.stringify({format:"eigenraum-contact",version:1,...obj},null,2),"Eigenraum-Kontaktkarte.json","application/json");vault.exports.push({id:uid(),at:new Date().toISOString(),fields:Object.keys(obj).map(k=>labels[k])});await save();render();toast("Kontaktkarte als Datei bereitgestellt. Nicht versendet.")};
  }
@@ -457,10 +565,10 @@ const configs={
  finance:{list:"finances",label:"Buchung",form:x=>field("title","Bezeichnung",x.title,"text","required")+select("type","Art",[["income","Einnahme"],["expense","Ausgabe"]],x.type||"expense")+field("amount","Betrag in Euro",x.cents!==undefined?x.cents/100:"","number",'min="0.01" max="999999999" step="0.01" required')+field("date","Datum",x.date||today(),"date","required")+select("category","Kategorie",["Sonstiges","Gehalt","Wohnen","Lebensmittel","Mobilität","Freizeit","Verträge","Sparen","Arbeit"],x.category||"Sonstiges")},
  device:{list:"devices",label:"Gerät",form:x=>field("name","Gerätename",x.name,"text","required")+select("category","Gerätetyp",["Smart Home","Smartphone","Computer","Audio / TV","Haushalt","Sonstiges"],x.category||"Smart Home")+area("description","Beschreibung / lokale Hinweise",x.description)}
 };
-function showModal(title,content){$("modalTitle").textContent=title;$("modalBody").innerHTML=content;$("modalBackdrop").hidden=false;const f=$("modalBody").querySelector("input,button,textarea,select");setTimeout(()=>f?.focus(),30)}
-function closeModal(){modalKind=null;$("modalBackdrop").hidden=true;$("modalBody").innerHTML=""}
+function showModal(title,content){stopVoice();$("modalTitle").textContent=title;$("modalBody").innerHTML=content;$("modalBackdrop").hidden=false;const f=$("modalBody").querySelector("input,button,textarea,select");setTimeout(()=>f?.focus(),30)}
+function closeModal(){stopVoice();modalKind=null;$("modalBackdrop").hidden=true;$("modalBody").innerHTML=""}
 $("modalClose").onclick=closeModal;$("modalBackdrop").onclick=e=>{if(e.target===$("modalBackdrop"))closeModal()};document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeDrawer()}});
-function edit(kind,id,draft={},afterSave=null){const c=configs[kind];if(!c)return;const item=id?vault[c.list].find(x=>x.id===id):draft;if(!item)return;modalKind=kind;showModal(c.label+(id?" bearbeiten":Object.keys(draft).length?" · Vorschlag prüfen":" hinzufügen"),'<form id="entryForm" class="form-grid">'+c.form(item)+'<div class="formfoot full"><button type="button" class="btn outline" id="cancelEntry">Abbrechen</button><button class="btn" type="submit">Speichern</button></div></form>');$("cancelEntry").onclick=closeModal;$("entryForm").onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),b=e.target.querySelector("button[type=submit]");for(let k of Object.keys(d))if(typeof d[k]==="string")d[k]=d[k].trim();if((d.title!==undefined&&!d.title)||(d.name!==undefined&&!d.name)){toast("Bitte einen Namen oder Titel eingeben.",true);return}if(kind==="finance"){d.cents=Math.round(Number(d.amount)*100);if(!Number.isSafeInteger(d.cents)||d.cents<=0)return;delete d.amount}if(kind==="goal")d.progress=toInt(d.progress,0,100);if(kind==="skill")d.available=!!d.available;if(kind==="task"){d.done=item.done||false;if(d.goalId&&!vault.goals.some(g=>g.id===d.goalId))d.goalId="";}const obj={...item,...d,id:id||uid()};if(id){const i=vault[c.list].findIndex(x=>x.id===id);vault[c.list][i]=obj}else vault[c.list].push(obj);b.disabled=true;const ok=await save();closeModal();if(ok&&afterSave)afterSave();render();if(ok)toast(c.label+" gespeichert.")}}
+function edit(kind,id,draft={},afterSave=null){const c=configs[kind];if(!c)return;const item=id?vault[c.list].find(x=>x.id===id):draft;if(!item)return;modalKind=kind;showModal(c.label+(id?" bearbeiten":Object.keys(draft).length?" · Vorschlag prüfen":" hinzufügen"),'<form id="entryForm" class="form-grid">'+c.form(item)+'<div class="formfoot full"><button type="button" class="btn outline" id="cancelEntry">Abbrechen</button><button class="btn" type="submit">Speichern</button></div></form>');const entry=$("entryForm");if(entry?.insertAdjacentHTML){entry.insertAdjacentHTML("beforebegin",voicePanel("fields"));attachVoice(entry.previousElementSibling,entry)}$("cancelEntry").onclick=closeModal;$("entryForm").onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),b=e.target.querySelector("button[type=submit]");for(let k of Object.keys(d))if(typeof d[k]==="string")d[k]=d[k].trim();if((d.title!==undefined&&!d.title)||(d.name!==undefined&&!d.name)){toast("Bitte einen Namen oder Titel eingeben.",true);return}if(kind==="finance"){d.cents=Math.round(Number(d.amount)*100);if(!Number.isSafeInteger(d.cents)||d.cents<=0)return;delete d.amount}if(kind==="goal")d.progress=toInt(d.progress,0,100);if(kind==="skill")d.available=!!d.available;if(kind==="task"){d.done=item.done||false;if(d.goalId&&!vault.goals.some(g=>g.id===d.goalId))d.goalId="";}const obj={...item,...d,id:id||uid()};if(id){const i=vault[c.list].findIndex(x=>x.id===id);vault[c.list][i]=obj}else vault[c.list].push(obj);b.disabled=true;const ok=await save();closeModal();if(ok&&afterSave)afterSave();render();if(ok)toast(c.label+" gespeichert.")}}
 function remove(kind,id){const c=configs[kind];if(!c)return;showModal(c.label+" löschen?",'<div class="stack"><p>Dieser Eintrag wird aus deinem Tresor entfernt.</p><div class="formfoot"><button class="btn outline" id="cancelRemove">Abbrechen</button><button class="btn danger" id="confirmRemove">Löschen</button></div></div>');$("cancelRemove").onclick=closeModal;$("confirmRemove").onclick=async()=>{vault[c.list]=vault[c.list].filter(x=>x.id!==id);if(kind==="goal")for(const t of vault.tasks)if(t.goalId===id)t.goalId="";const ok=await save();closeModal();render();if(ok)toast("Eintrag gelöscht.")}}
 function download(text,name,type){const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 async function backup(){if(!vault)return;await saving;try{const fresh=await seal(vault,cryptoKey,unb64(record.salt));download(JSON.stringify(fresh,null,2),"Eigenraum-Tresor-"+today()+".json","application/json");toast("Verschlüsselte Sicherung als Datei bereitgestellt.")}catch{toast("Sicherung fehlgeschlagen.",true)}}

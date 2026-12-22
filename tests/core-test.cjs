@@ -116,6 +116,15 @@ const run=(s)=>vm.runInContext(s,context);
  assert(run("chatTranscript()").includes("&lt;img"));
  assert.equal(run("JSON.stringify(vault)"),beforeChat);
  run('resetConversation()');assert.equal(run("chatHistory.length"),0);assert.equal(run("chatRefs.length"),0);assert.equal(run("chatDraft"),null);
+ // Speech commands share navigation and form validation with keyboard input.
+ assert.equal(run('voiceRoute("Geh auf Ziele")'),"goals");
+ assert.equal(run('voiceRoute("Öffne die Aufgaben.")'),"tasks");
+ assert.equal(run('voiceRoute("Lösche alle Aufgaben")'),undefined);
+ assert.equal(run('localRecognizer()'),null);
+ run('globalThis.webkitSpeechRecognition=class {}');assert.equal(run('localRecognizer()'),null);
+ run('globalThis.webkitSpeechRecognition=class {processLocally=false}');assert.equal(run('localRecognizer().processLocally'),true);
+ assert.equal(run('spokenNumber("25,50 Euro")'),"25.50");
+ run('voiceCommand("Geh auf Ziele")');assert.equal(run("route"),"goals");
  const sections=run("pages.map(p=>p[0])");
  for(const section of sections){run("route="+JSON.stringify(section)+";render()");assert(element('view').innerHTML.length>100,section);}
  run('route="notes";render()');assert(element('view').innerHTML.includes('&lt;img&gt;'));assert(!element('view').innerHTML.includes('Nudeln <img>'));
