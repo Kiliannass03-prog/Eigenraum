@@ -163,7 +163,7 @@ function render(){
  }else if(route==="assistant"){
  html=compassPage();
  }else if(route==="settings"){
- html=pagehead("Einstellungen","Eigenraum 0.4 · Sicherheit und Datenkontrolle")+'<div class="grid">'+card("Sicherheit",'<div class="setting-row"><div><strong>Lokaler Tresor</strong><p class="muted">AES-256-GCM · Passwortableitung PBKDF2</p></div><span class="yn">Aktiv</span></div><div class="setting-row"><div><strong>Automatische Sperre</strong><p class="muted">Nach 10 Minuten ohne Interaktion.</p></div><span class="yn">Aktiv</span></div><div class="setting-row"><div><strong>Externe Datenübertragung</strong><p class="muted">Die App ruft keine Daten- oder KI-Schnittstellen auf.</p></div><span class="yn">Deaktiviert</span></div><div class="setting-row"><div><strong>Jetzt sperren</strong><p class="muted">Entfernt die entschlüsselten Daten aus der sichtbaren App.</p></div>'+button("Sperren","lock","btn secondary")+'</div>',"","span12")+card("Deine Daten",'<div class="setting-row"><div><strong>Verschlüsselte Sicherung</strong><p class="muted">Datei aufbewahren. Zum Öffnen ist das Tresor-Passwort erforderlich.</p></div>'+button("Exportieren","backup","btn secondary")+'</div><div class="setting-row"><div><strong>Tresor wiederherstellen</strong><p class="muted">Eine Sicherung öffnen. Nach Prüfung ersetzt sie den aktuellen Tresor.</p></div>'+button("Importieren","import","btn outline")+'</div><div class="notice warn" style="margin-top:14px">Browserdaten können vom Betriebssystem oder Browser gelöscht werden. Erstelle regelmäßig Sicherungen. Diese Software ist eine erste, noch nicht extern sicherheitsgeprüfte Version.</div>',"","span12")+card("Tresor löschen",'<div class="setting-row"><div><strong>Alle Daten dieses App-Tresors entfernen</strong><p class="muted">Nicht rückgängig zu machen. Externe Sicherungen bleiben erhalten.</p></div>'+button("Löschen","delete-vault","btn danger")+'</div>',"","span12")+'</div>';
+ html=pagehead("Einstellungen","Eigenraum 0.4.1 · Sicherheit und Datenkontrolle")+'<div class="grid">'+card("Sicherheit",'<div class="setting-row"><div><strong>Lokaler Tresor</strong><p class="muted">AES-256-GCM · Passwortableitung PBKDF2</p></div><span class="yn">Aktiv</span></div><div class="setting-row"><div><strong>Automatische Sperre</strong><p class="muted">Nach 10 Minuten ohne Interaktion.</p></div><span class="yn">Aktiv</span></div><div class="setting-row"><div><strong>Externe Datenübertragung</strong><p class="muted">Die App ruft keine Daten- oder KI-Schnittstellen auf.</p></div><span class="yn">Deaktiviert</span></div><div class="setting-row"><div><strong>Jetzt sperren</strong><p class="muted">Entfernt die entschlüsselten Daten aus der sichtbaren App.</p></div>'+button("Sperren","lock","btn secondary")+'</div>',"","span12")+card("Deine Daten",'<div class="setting-row"><div><strong>Verschlüsselte Sicherung</strong><p class="muted">Datei aufbewahren. Zum Öffnen ist das Tresor-Passwort erforderlich.</p></div>'+button("Exportieren","backup","btn secondary")+'</div><div class="setting-row"><div><strong>Tresor wiederherstellen</strong><p class="muted">Eine Sicherung öffnen. Nach Prüfung ersetzt sie den aktuellen Tresor.</p></div>'+button("Importieren","import","btn outline")+'</div><div class="notice warn" style="margin-top:14px">Browserdaten können vom Betriebssystem oder Browser gelöscht werden. Erstelle regelmäßig Sicherungen. Diese Software ist eine erste, noch nicht extern sicherheitsgeprüfte Version.</div>',"","span12")+card("Tresor löschen",'<div class="setting-row"><div><strong>Alle Daten dieses App-Tresors entfernen</strong><p class="muted">Nicht rückgängig zu machen. Externe Sicherungen bleiben erhalten.</p></div>'+button("Löschen","delete-vault","btn danger")+'</div>',"","span12")+'</div>';
  }
  $("view").innerHTML=html;bindView();if(route==="assistant"&&$("chatHistory"))$("chatHistory").scrollTop=$("chatHistory").scrollHeight;
 }
@@ -246,8 +246,14 @@ function attachVoice(box,form=null){
  fields.forEach((f,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=f.labels?.[0]?.textContent.trim()||f.name;selector.append(o)});
  function updateMute(){mute.textContent=speakingEnabled?"Vorlesen aus":"Vorlesen an"}
  mute.onclick=()=>{speakingEnabled=!speakingEnabled;globalThis.speechSynthesis?.cancel();document.querySelectorAll("[data-voice-mute]").forEach(b=>b.textContent=speakingEnabled?"Vorlesen aus":"Vorlesen an")};updateMute();
- const fallback="Hier ist keine lokale deutsche Spracherkennung verfügbar. Bei lokal eingerichtetem Tastaturdiktat kannst du das Mikrofon der Tastatur nutzen und auf Übernehmen tippen.";
- if(!localRecognizer()){mic.disabled=true;status.textContent=fallback}
+ const fallback="Öffne die Tastatur, tippe auf ihr Mikrofon, sprich und tippe anschließend auf Übernehmen. Für private Einträge nutze lokal eingerichtetes Tastaturdiktat.";
+ let keyboardMode=false;
+ function offerKeyboard(reason=""){
+  keyboardMode=true;
+  mic.textContent="Tastatur zum Diktieren öffnen";
+  status.textContent=[reason,fallback].filter(Boolean).join(" ");
+ }
+ if(!localRecognizer())offerKeyboard();
  function submit(){
   if(!vault||locking||!box.isConnected||!input.value.trim())return;
   let reply;
@@ -265,13 +271,14 @@ function attachVoice(box,form=null){
  input.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();submit()}};
  box.ontoggle=()=>{if(!box.open)stopVoice();else globalThis.speechSynthesis?.getVoices()};
  mic.onclick=()=>{
+  if(keyboardMode){input.focus();status.textContent=fallback;return}
   if(activeRecognition){stopVoice();status.textContent="Aufnahme beendet.";return}
-  stopVoice();const engine=localRecognizer();if(!engine){status.textContent=fallback;return}
+  stopVoice();const engine=localRecognizer();if(!engine){offerKeyboard();input.focus();return}
   activeRecognition=engine;status.textContent="Ich höre zu …";
   engine.onresult=e=>{if(activeRecognition!==engine||!vault||locking||!box.isConnected||!box.open)return;input.value=e.results[0][0].transcript;stopVoice();submit()};
-  engine.onerror=e=>{if(activeRecognition!==engine)return;activeRecognition=null;status.textContent=e.error==="not-allowed"?"Mikrofonzugriff wurde abgelehnt.":fallback};
+  engine.onerror=e=>{if(activeRecognition!==engine)return;activeRecognition=null;if(["no-speech","aborted"].includes(e.error)){status.textContent="Keine Eingabe erkannt. Tippe erneut auf Sprechen."}else offerKeyboard(e.error==="not-allowed"?"Mikrofonzugriff wurde abgelehnt.":"Lokale Erkennung ist derzeit nicht verfügbar.")};
   engine.onend=()=>{if(activeRecognition===engine){activeRecognition=null;status.textContent="Aufnahme beendet."}};
-  try{engine.start()}catch{activeRecognition=null;status.textContent=fallback}
+  try{engine.start()}catch{activeRecognition=null;offerKeyboard()}
  };
 }
 function bindView(){
