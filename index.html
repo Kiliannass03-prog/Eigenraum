@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122b27">
+<meta name="description" content="Eigenraum – dein privater Lebensassistent.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Eigenraum – Dein Leben. Deine Kontrolle.</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+:root{color-scheme:light;--bg:#f4f4ef;--paper:#fff;--ink:#172e29;--muted:#68776f;--line:#e1e6de;--accent:#155e49;--accent2:#dcece3;--danger:#a83838;--shadow:0 12px 40px #223a2410;--r:20px;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #71a992;outline-offset:3px}button:disabled{opacity:.55;cursor:not-allowed}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.045em;line-height:1.1}h2{font-size:21px;letter-spacing:-.028em;line-height:1.25}h3{font-size:16px;line-height:1.3}small,.muted{color:var(--muted)}a{color:var(--accent)}.hidden,[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden}
+.brand{display:flex;align-items:center;gap:12px;letter-spacing:-.045em;font-weight:800;font-size:26px}.brandmark{width:37px;height:37px;border:1px solid #80ae91;border-radius:12px;display:grid;place-items:center;position:relative;background:#dcece3;color:#134b3e;font-weight:900;font-size:23px}.brandmark:after{content:"";position:absolute;inset:5px;border:1px solid #79a58b;border-radius:8px}.brandmark span{z-index:1}.brand small{font-size:11px;letter-spacing:.04em}
+.layout{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100dvh}.sidebar{background:#122b27;color:#e9f1e8;padding:26px 19px;display:flex;flex-direction:column;position:sticky;top:0;height:100dvh}.sidebar .brand{margin:0 6px 35px}.nav{display:grid;gap:5px}.nav button{display:flex;gap:12px;align-items:center;border:0;text-align:left;background:transparent;color:#c5d5cb;padding:11px 13px;border-radius:11px;font-size:14px;font-weight:600}.nav button.active{background:#2e4e41;color:#fff}.nav button:hover{background:#284438}.navicon{width:24px;text-align:center;font-size:19px;line-height:1}.sidelow{margin-top:auto;display:grid;gap:12px}.privacy-chip{padding:12px 13px;background:#1a3b31;border:1px solid #37594a;border-radius:12px;font-size:12px;color:#c8dfcd;display:flex;align-items:center;gap:9px}.dot{background:#82cda0;width:8px;height:8px;border-radius:50%;flex:none;box-shadow:0 0 0 4px #82cda018}.side-lock{border:1px solid #627c6d;background:transparent;color:#e7f1e9;padding:10px;border-radius:10px;text-align:center;font-weight:650}.main{max-width:1240px;width:100%;margin:auto;padding:34px 42px 60px;align-self:start}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:32px}.topbar .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:750;color:#78867d}.topbar .right{display:flex;gap:10px;align-items:center}.avatar{height:39px;width:39px;background:#dce8df;border:1px solid #d0dfd2;border-radius:50%;font-weight:750;display:grid;place-items:center;cursor:pointer}.mobile-menu{display:none}.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px}.pagehead p{margin-top:8px;color:var(--muted);max-width:650px}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}.span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:1/-1}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);min-width:0}.hero{background:#1b3d34;color:#f8faf4;min-height:224px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;position:relative;overflow:hidden;padding:28px}.hero:after,.hero:before{content:"";pointer-events:none;position:absolute;border:1px solid #65897655;border-radius:50%;width:310px;height:310px;right:-125px;bottom:-165px}.hero:before{width:400px;height:400px;right:-160px;bottom:-208px}.hero>*{position:relative;z-index:1}.hero h1{max-width:650px}.hero p{color:#c6d9cd;margin:10px 0 20px;max-width:550px}.hero .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#a8c9b4;font-weight:700;margin-bottom:12px}.hero .btn{background:#f2f6ef;color:#19483b;border-color:#f2f6ef}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.card-head h2{font-size:18px}.metric{font-size:32px;font-weight:800;letter-spacing:-.055em;line-height:1.1;margin:7px 0}.metric small{font-size:13px;font-weight:500;letter-spacing:0}.metric-caption{font-size:13px;color:var(--muted)}.mini-label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:750;color:#667f70}.green{color:var(--accent)}.empty{border:1px dashed #d8e1d6;border-radius:13px;padding:18px;color:var(--muted);font-size:14px;display:grid;gap:8px;text-align:center;justify-items:center}.empty .glyph{color:var(--accent);font-size:23px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;min-height:42px;padding:9px 16px;border:1px solid var(--accent);background:var(--accent);color:white;border-radius:10px;font-weight:700;font-size:14px;white-space:normal;text-align:center}.btn:hover{filter:brightness(.96)}.secondary{background:#edf4ee;color:#215b44;border-color:#dbe8dd}.outline{background:transparent;color:var(--ink);border-color:#d3dcd4}.danger{background:#fff0ee;border-color:#efd1ce;color:var(--danger)}.linkbtn{border:0;background:transparent;color:var(--accent);font-weight:700;padding:4px 0;text-align:left;white-space:nowrap}.iconbtn{background:#f3f5f0;color:#526960;border:1px solid var(--line);width:35px;height:35px;border-radius:9px;font-size:16px}.iconbtn:hover{background:#e8efe7}.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.list{display:grid;gap:9px}.item{border:1px solid var(--line);border-radius:12px;padding:12px 13px;display:flex;gap:12px;align-items:center;background:#fff}.item .body{flex:1;min-width:0;overflow-wrap:anywhere}.item .body strong{display:block;line-height:1.3}.item .meta{font-size:12px;color:var(--muted);margin:3px 0 0}.item .detail{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin:6px 0;color:#4e6256}.done strong{text-decoration:line-through;color:#839086}.checkbox{width:23px;height:23px;border:1px solid #9eb4a2;background:white;border-radius:7px;color:var(--accent);display:grid;place-items:center;flex:none;font-weight:800;font-size:16px}.checkbox.checked{background:#dcece0;border-color:#7aaa8e}.pill{display:inline-block;font-size:11px;font-weight:700;background:#e8f1e8;color:#41654d;border-radius:99px;padding:3px 8px;white-space:nowrap}.pill.warn{background:#f8ead8;color:#865b23}.pill.neutral{background:#edf0ea;color:#68756b}.progress{height:8px;background:#e6ede7;border-radius:99px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:#448761;border-radius:99px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.full{grid-column:1/-1}.field{display:grid;gap:5px;text-align:left}.field>label,.field label{font-size:13px;font-weight:700;color:#354b3c}.field input,.field textarea,.field select{background:#fbfcfa;border:1px solid #d6ded4;border-radius:10px;padding:10px 12px;min-height:44px;width:100%;color:var(--ink);min-width:0}.field textarea{min-height:90px;resize:vertical}.field input[type=range]{padding:0;min-height:34px;accent-color:var(--accent)}.formfoot{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:6px}.notice{border:1px solid #d8e5da;background:#edf5ed;border-radius:12px;padding:13px 15px;color:#355c40;font-size:13px}.notice.warn{background:#fff3dc;border-color:#efdfb9;color:#754e19}.notice.error{background:#fff0ee;border-color:#efd0cb;color:#9a3434}.stack{display:grid;gap:15px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.filter{background:transparent;color:#627567;border:1px solid #d6dfd5;padding:7px 12px;border-radius:9px;font-weight:600;font-size:13px}.filter.active{background:#e0ede2;border-color:#b9d1bf;color:#245b3f}.taggrid{display:flex;gap:8px;flex-wrap:wrap}.checkrow{padding:10px 12px;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;gap:10px}.checkrow input{height:18px;width:18px;accent-color:var(--accent)}.preview{background:#f4f7f3;border:1px solid #d8e4d8;border-radius:10px;padding:13px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:70px;font-size:13px}.divider{height:1px;background:var(--line);margin:8px 0}.chat-answer{white-space:pre-wrap;background:#eef5ed;border-radius:12px;padding:16px;overflow-wrap:anywhere}.inputrow{display:flex;gap:9px;align-items:stretch}.inputrow input{flex:1;min-width:0;border:1px solid #d6ded4;border-radius:10px;padding:10px 12px;background:#fbfcfa}.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#406f51;background:#e1eee3;border-radius:99px;padding:5px 10px}.page-shortcuts{display:flex;gap:9px;flex-wrap:wrap}
+.auth{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#f6f7f2}.auth-left{background:#16372e;color:#f6fbf3;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(30px,6vw,80px);position:relative;overflow:hidden}.auth-left:after{content:"";position:absolute;width:520px;height:520px;border:1px solid #69967755;border-radius:50%;bottom:-230px;right:-230px;box-shadow:0 0 0 35px #69967713,0 0 0 90px #6996770b,0 0 0 145px #6996770b;pointer-events:none}.auth-left .brand{position:relative;z-index:1}.auth-copy{position:relative;z-index:1;max-width:560px}.auth-copy h1{font-size:clamp(35px,5.5vw,70px);letter-spacing:-.055em}.auth-copy p{margin-top:20px;color:#bdd2c4;max-width:410px;font-size:17px}.auth-footer{color:#b6cabc;font-size:13px;position:relative;z-index:1}.auth-right{display:grid;place-items:center;padding:35px}.auth-box{width:100%;max-width:420px;display:grid;gap:17px}.auth-box h2{font-size:29px;letter-spacing:-.045em}.auth-box .btn{width:100%;min-height:49px}.auth-box form{display:grid;gap:15px}.auth-box .field input{min-height:50px}.auth-box .linkbtn{white-space:normal}.auth-box .notice{font-size:13px}.toast{position:fixed;bottom:22px;right:22px;z-index:50;max-width:90vw;background:#16372e;color:#f9fff7;padding:12px 17px;border-radius:13px;box-shadow:0 10px 30px #152b2650;font-size:14px}.toast.error{background:#852f2d}.scrim{display:none}.mobilebar{display:none}.modal-backdrop{position:fixed;inset:0;background:#1628228f;display:grid;place-items:center;padding:16px;z-index:100}.modal{width:min(560px,100%);background:var(--paper);border-radius:20px;padding:24px;max-height:90dvh;overflow:auto;box-shadow:0 15px 50px #122b2748}.modal .card-head{margin-bottom:20px}.modal .card-head h2{font-size:21px}.muted-list{padding-left:19px;margin:6px 0;font-size:13px;color:var(--muted)}.setting-row{display:flex;align-items:center;gap:13px;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border:0;padding-bottom:0}.setting-row>div{flex:1}.yn{font-size:12px;color:#37664a;font-weight:700}.inline-number{font-variant-numeric:tabular-nums}
+@media(max-width:900px){.main{padding:26px 23px 65px}.layout{grid-template-columns:209px minmax(0,1fr)}.sidebar{padding:22px 13px}.span4{grid-column:span 6}.span5,.span7,.span8{grid-column:span 12}.auth-left{padding:35px}.auth-right{padding:25px}}
+@media(max-width:660px){body{font-size:14px}.layout{display:block}.sidebar{position:fixed;top:0;bottom:0;left:0;height:100dvh;z-index:60;width:260px;transform:translateX(-104%);transition:transform .18s ease;padding-top:max(22px,env(safe-area-inset-top))}.sidebar.open{transform:none}.scrim.open{display:block;position:fixed;inset:0;background:#182e2579;z-index:55}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:6px 5px max(6px,env(safe-area-inset-bottom));justify-content:space-around;z-index:40}.mobilebar button{background:transparent;border:0;border-radius:10px;color:#6b796b;display:grid;justify-items:center;padding:7px 7px;gap:2px;font-size:10px;font-weight:650;min-width:59px}.mobilebar button span{font-size:19px;line-height:1}.mobilebar button.active{color:var(--accent);background:#e8f1e8}.main{padding:18px 15px 94px}.topbar{margin-bottom:23px}.topbar .right .badge{display:none}.topbar .eyebrow{font-size:11px}.topbar .date{font-size:12px}.mobile-menu{display:inline-flex}.pagehead{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:18px}.pagehead h1{font-size:30px}.grid{gap:12px}.span4,.span5,.span6,.span7,.span8,.span12{grid-column:1/-1}.grid.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.metrics>.card{grid-column:span 1;padding:16px}.grid.metrics>.card:last-child{grid-column:span 2}.hero{padding:22px;min-height:218px}.hero h1{font-size:32px}.card{padding:18px;border-radius:16px}.card-head h2{font-size:17px}.form-grid{grid-template-columns:1fr}.full{grid-column:1}.inputrow{flex-direction:column}.auth{grid-template-columns:1fr;min-height:100dvh}.auth-left{min-height:220px;padding:26px 23px}.auth-copy h1{font-size:35px;margin:24px 0 0}.auth-copy p{font-size:14px;margin-top:10px}.auth-left .auth-footer{display:none}.auth-left .brand{font-size:24px}.auth-right{padding:26px 21px 45px;align-items:start}.auth-box{gap:13px}.auth-box h2{font-size:26px}.modal-backdrop{align-items:end;padding:0}.modal{width:100%;border-radius:20px 20px 0 0;max-height:90dvh;padding:20px 17px max(20px,env(safe-area-inset-bottom))}.toast{bottom:83px;right:12px}.item{gap:8px}.item .actions{gap:5px}.page-shortcuts{gap:8px}.setting-row{align-items:flex-start}.setting-row .btn{max-width:130px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.goal-insight{padding:16px;border:1px solid var(--line);border-radius:14px;background:#fafbf8;min-width:0;overflow-wrap:anywhere}.rank{width:28px;height:28px;display:grid;place-items:center;flex:none;border-radius:9px;background:var(--accent2);color:var(--accent);font-weight:750}.goal-insight .meta{font-size:12px}.goal-insight .card-head{margin-bottom:8px}#assistantSources:empty{display:none}.chat-answer{line-height:1.55}.goal-insight .item .btn,.list .item .btn{flex:none;padding:7px 10px;min-height:36px;font-size:12px}@media(max-width:660px){.goal-insight{padding:12px}.goal-insight .item{padding:9px}.goal-insight .item .btn{padding:5px 8px}}
+
+.chat-layout{display:grid;gap:14px}.chat-history{display:flex;flex-direction:column;gap:14px;max-height:430px;min-height:180px;overflow:auto;overscroll-behavior:contain;padding:7px 3px 12px}.chat-message{display:grid;gap:4px;max-width:92%;min-width:0}.chat-user{align-self:flex-end}.chat-bot{align-self:flex-start}.chat-who{font-size:11px;font-weight:700;color:var(--muted);padding:0 6px}.chat-user .chat-who{text-align:right}.chat-bubble{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;border-radius:15px 15px 15px 5px;padding:12px 15px;background:#edf3ed}.chat-user .chat-bubble{background:#1b5446;color:white;border-radius:15px 15px 5px 15px}.chat-welcome{display:grid;gap:9px;text-align:center;justify-items:center;padding:22px 10px}.chat-icon{background:var(--accent2);color:var(--accent);border-radius:18px;width:54px;height:54px;font-size:26px;display:grid;place-items:center}.example-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}.chat-input{flex-direction:row}.chat-input input{min-height:48px}.chat-input button{min-width:76px}.chat-draft{padding:14px;background:#f8faf5;border:1px solid #cdddce;border-radius:13px;overflow-wrap:anywhere;display:grid;gap:9px}.chat-draft .card-head{margin:0}.chat-draft .detail{white-space:pre-wrap;font-size:13px;color:var(--muted)}@media(max-width:660px){.chat-history{max-height:360px}.chat-message{max-width:94%}.chat-input input{font-size:16px}.chat-input button{min-width:65px;padding:8px 11px}}
+</style>
+</head>
+<body spellcheck="false">
+<section class="auth" id="auth">
+ <div class="auth-left"><div class="brand"><div class="brandmark"><span>e</span></div> Eigenraum</div><div class="auth-copy"><h1>Dein Leben.<br>Deine Kontrolle.</h1><p>Ein privater Ort für alles, was dich ausmacht – und alles, was du erreichen möchtest.</p></div><div class="auth-footer">Persönlich. Verschlüsselt. Ohne Konto.</div></div>
+ <div class="auth-right"><div class="auth-box" id="authBox"></div></div>
+</section>
+<div id="app" class="layout" hidden>
+ <aside class="sidebar" id="sidebar"><div class="brand"><div class="brandmark"><span>e</span></div> Eigenraum</div><nav class="nav" id="nav" aria-label="Hauptnavigation"></nav><div class="sidelow"><div class="privacy-chip"><span class="dot"></span> Verschlüsselter Tresor · lokal</div><button class="side-lock" id="sideLock">Tresor sperren</button></div></aside>
+ <div class="scrim" id="scrim"></div>
+ <main class="main"><header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="iconbtn mobile-menu" id="menuToggle" aria-label="Menü öffnen">☰</button><div><div class="eyebrow" id="sectionLabel"></div><div class="date muted" id="dateLabel"></div></div></div><div class="right"><span class="badge"><span class="dot"></span> Daten lokal</span><button class="avatar" id="avatar" aria-label="Profil öffnen">E</button><button class="iconbtn" id="topLock" aria-label="Tresor sperren" title="Sperren">⚿</button></div></header><div id="view"></div></main>
+ <nav class="mobilebar" id="mobilebar" aria-label="Mobile Navigation"></nav>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="card-head"><h2 id="modalTitle"></h2><button class="iconbtn" id="modalClose" aria-label="Schließen">×</button></div><div id="modalBody"></div></section></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const KEY="eigenraum.vault.v1";
+const PBKDF2_ITERATIONS=600000;
+const enc=new TextEncoder(), dec=new TextDecoder();
+let vault=null, cryptoKey=null, record=null, route="home", filter="open", modalKind=null, saving=Promise.resolve(), saveFailure=false, inactivityTimer, toastTimer, locking=false;
+let currentAssistantAnswer="";
+const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+const b64=bytes=>btoa(Array.from(new Uint8Array(bytes),b=>String.fromCharCode(b)).join(""));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=x=>new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR"}).format(x);
+const fmtDate=x=>x ? new Intl.DateTimeFormat("de-DE",{day:"2-digit",month:"short",year:"numeric"}).format(new Date(x+"T12:00:00")):"Ohne Termin";
+const toInt=(x,low,high)=>Math.max(low,Math.min(high,Number.parseInt(x,10)||0));
+const dataShape=()=>({version:1,profile:{name:"",occupation:"",location:"",bio:"",interests:"",values:""},tasks:[],goals:[],skills:[],notes:[],finances:[],devices:[],exports:[]});
+function appStorage(){try{return localStorage.getItem(KEY)}catch{return null}}
+function canUseStorage(){try{const k=KEY+".probe";localStorage.setItem(k,"1");localStorage.removeItem(k);return true}catch{return false}}
+async function makeKey(pass,salt,iterations=PBKDF2_ITERATIONS){
+ const base=await crypto.subtle.importKey("raw",enc.encode(pass),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+async function seal(data,key,salt){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:enc.encode("Eigenraum-Vault-v1")},key,enc.encode(JSON.stringify(data)));
+ return {format:"eigenraum-vault",version:1,kdf:"PBKDF2-SHA256",iterations:PBKDF2_ITERATIONS,salt:b64(salt),iv:b64(iv),ciphertext:b64(cipher)};
+}
+function validateRecord(r){if(!r||r.format!=="eigenraum-vault"||r.version!==1||r.kdf!=="PBKDF2-SHA256"||r.iterations!==PBKDF2_ITERATIONS||typeof r.salt!=="string"||typeof r.iv!=="string"||typeof r.ciphertext!=="string"||r.ciphertext.length>12000000||unb64(r.salt).length!==16||unb64(r.iv).length!==12||unb64(r.ciphertext).length<16)throw Error("Ungültige Tresordatei.");return r}
+function validateData(d){
+ const fail=()=>{throw Error("Ungültige Datenstruktur.")};
+ const str=(v,max=10000)=>typeof v==="string"&&v.length<=max;
+ const date=v=>v===""||str(v,10)&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(new Date(v+"T12:00:00").valueOf());
+ if(!d||d.version!==1||!d.profile||typeof d.profile!=="object")fail();
+ for(const k of ["name","occupation","location","bio","interests","values"])if(!str(d.profile[k]))fail();
+ const shapes={
+ tasks:x=>str(x.title,160)&&str(x.description)&&str(x.category,160)&&date(x.due)&&["normal","hoch"].includes(x.priority)&&typeof x.done==="boolean"&&(x.goalId===undefined||str(x.goalId,100)),
+ goals:x=>str(x.title,160)&&str(x.description)&&str(x.category,160)&&date(x.due)&&Number.isInteger(x.progress)&&x.progress>=0&&x.progress<=100,
+ skills:x=>str(x.name,160)&&str(x.description)&&str(x.category,160)&&str(x.level,160)&&typeof x.available==="boolean",
+ notes:x=>str(x.title,160)&&str(x.text)&&str(x.category,160),
+ finances:x=>str(x.title,160)&&str(x.category,160)&&date(x.date)&&["income","expense"].includes(x.type)&&Number.isSafeInteger(x.cents)&&x.cents>0,
+ devices:x=>str(x.name,160)&&str(x.category,160)&&str(x.description),
+ exports:x=>str(x.at,100)&&!Number.isNaN(new Date(x.at).valueOf())&&Array.isArray(x.fields)&&x.fields.every(f=>str(f,100))
+ };
+ for(const [k,check] of Object.entries(shapes)){if(!Array.isArray(d[k])||d[k].length>50000)fail();const ids=new Set();for(const x of d[k]){if(!x||!str(x.id,100)||!x.id||ids.has(x.id)||!check(x))fail();ids.add(x.id)}}
+ return d
+}
+async function openRecord(r,pass){validateRecord(r);const key=await makeKey(pass,unb64(r.salt));const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(r.iv),additionalData:enc.encode("Eigenraum-Vault-v1")},key,unb64(r.ciphertext));return{data:validateData(JSON.parse(dec.decode(plain))),key}}
+function save(){if(!vault||!cryptoKey||!record)return Promise.resolve(false);const snapshot=JSON.parse(JSON.stringify(vault)),key=cryptoKey,salt=unb64(record.salt);
+ saving=saving.catch(()=>{}).then(async()=>{try{const next=await seal(snapshot,key,salt);const active=JSON.parse(localStorage.getItem(KEY)||"null");if(!active||active.ciphertext!==record?.ciphertext)throw Error("Tresor in einem anderen Fenster verändert.");localStorage.setItem(KEY,JSON.stringify(next));record=next;saveFailure=false;return true}catch(e){saveFailure=true;toast("Speichern fehlgeschlagen. Bitte Tresor nicht schließen – Speicher prüfen.",true);return false}});return saving;
+}
+function toast(msg,error=false){clearTimeout(toastTimer);$("toast").textContent=msg;$("toast").className="toast"+(error?" error":"");$("toast").hidden=false;toastTimer=setTimeout(()=>$("toast").hidden=true,4200)}
+function resetTimer(){if(!vault||locking)return;clearTimeout(inactivityTimer);inactivityTimer=setTimeout(()=>lock(),600000)}
+for(const ev of ["pointerdown","keydown","touchstart"])document.addEventListener(ev,resetTimer,{passive:true});
+function showAuth(){
+ $("app").hidden=true;$("auth").hidden=false;$("view").innerHTML="";$("modalBackdrop").hidden=true;$("modalBody").innerHTML="";$("toast").hidden=true;resetConversation();
+ const exists=!!appStorage();
+ if(!globalThis.crypto?.subtle||!canUseStorage()){
+ $("authBox").innerHTML='<h2>Sicherer Speicher nicht verfügbar</h2><p class="muted">Diese Browser-Ansicht unterstützt den verschlüsselten Tresor nicht. Öffne Eigenraum über HTTPS oder eine lokale Webadresse (localhost) in einem normalen Browser.</p><div class="notice warn">Es werden keine persönlichen Daten gespeichert.</div>';return}
+ $("authBox").innerHTML=exists?
+ '<div><div class="mini-label">Privater Tresor</div><h2>Willkommen zurück.</h2><p class="muted">Entsperre deinen lokalen Tresor.</p></div><form id="authForm"><div class="field"><label for="password">Tresor-Passwort</label><input id="password" type="password" autocomplete="current-password" required autofocus></div><button class="btn" type="submit">Tresor entsperren</button><div id="authError" class="notice error" hidden></div></form><button class="linkbtn" id="importAuth">Verschlüsselte Sicherung wiederherstellen</button><small>Das Passwort kann nicht zurückgesetzt werden.</small>':
+ '<div><div class="mini-label">Erste Einrichtung</div><h2>Schaffe deinen Eigenraum.</h2><p class="muted">Erstelle einen persönlichen, verschlüsselten Tresor auf diesem Gerät.</p></div><form id="authForm"><div class="field"><label for="password">Tresor-Passwort · mindestens 12 Zeichen</label><input id="password" type="password" autocomplete="new-password" minlength="12" required placeholder="Ein langes, eigenes Passwort"></div><div class="field"><label for="confirmPassword">Passwort wiederholen</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="12" required></div><div class="notice">Kein Konto, keine Cloud. Bewahre dein Passwort und eine verschlüsselte Sicherung sicher auf – ohne Passwort lassen sich deine Daten nicht wiederherstellen.</div><button class="btn" type="submit">Privaten Tresor erstellen</button><div id="authError" class="notice error" hidden></div></form><button class="linkbtn" id="importAuth">Vorhandene verschlüsselte Sicherung öffnen</button>';
+ $("authForm").addEventListener("submit",async e=>{e.preventDefault();const p=$("password").value,b=e.target.querySelector("button"),error=$("authError");error.hidden=true;b.disabled=true;b.textContent="Tresor wird vorbereitet …";
+ try{if(exists){const r=validateRecord(JSON.parse(appStorage()));const opened=await openRecord(r,p);record=r;vault=opened.data;cryptoKey=opened.key}
+ else{if(p.length<12)throw Error("Bitte mindestens 12 Zeichen verwenden.");if(p!==$("confirmPassword").value)throw Error("Die Passwörter stimmen nicht überein.");const salt=crypto.getRandomValues(new Uint8Array(16));cryptoKey=await makeKey(p,salt);vault=dataShape();record=await seal(vault,cryptoKey,salt);localStorage.setItem(KEY,JSON.stringify(record))}
+ showApp();if(!exists){toast("Dein privater Tresor wurde erstellt.");}
+ }catch(err){vault=null;cryptoKey=null;record=null;error.textContent=exists?"Entsperren fehlgeschlagen. Prüfe dein Passwort oder deine Tresordatei.":err.message||"Einrichtung fehlgeschlagen.";error.hidden=false;b.disabled=false;b.textContent=exists?"Tresor entsperren":"Privaten Tresor erstellen"}
+ });$("importAuth").onclick=()=>openImport();
+}
+async function lock(){if(!vault||locking)return;locking=true;$("app").inert=true;closeModal();clearTimeout(inactivityTimer);await saving;if(saveFailure){locking=false;$("app").inert=false;toast("Deine letzte Änderung ist noch nicht gespeichert. Bitte exportiere eine Sicherung.",true);resetTimer();return}vault=null;cryptoKey=null;record=null;route="home";filter="open";locking=false;closeDrawer();showAuth()}
+function showApp(){if(!vault)return;resetConversation();saveFailure=false;$("auth").hidden=true;$("authBox").innerHTML="";$("app").hidden=false;$("app").inert=false;route="home";renderNav();render();resetTimer()}
+const pages=[
+ ["home","⌂","Übersicht"],["profile","◉","Mein Profil"],["tasks","✓","Aufgaben"],["goals","◎","Ziele"],["skills","✳","Fähigkeiten"],["notes","▤","Notizen"],["finance","€","Finanzen"],["connections","↔","Vernetzung"],["devices","⌁","Geräte"],["assistant","✦","Kompass"],["settings","⚙","Einstellungen"]
+];
+function renderNav(){
+ $("nav").innerHTML=pages.map(([id,ic,title])=>'<button data-nav="'+id+'" class="'+(id===route?"active":"")+'"><span class="navicon" aria-hidden="true">'+ic+'</span>'+title+'</button>').join("");
+ $("mobilebar").innerHTML=pages.filter(x=>["home","tasks","goals","assistant"].includes(x[0])).map(([id,ic,title])=>'<button data-nav="'+id+'" class="'+(id===route?"active":"")+'"><span aria-hidden="true">'+ic+'</span>'+title+'</button>').join("")+'<button id="moreNav"><span aria-hidden="true">☰</span>Mehr</button>';
+ $("moreNav").onclick=openDrawer;
+}
+function openDrawer(){$("sidebar").classList.add("open");$("scrim").classList.add("open")}
+function closeDrawer(){$("sidebar").classList.remove("open");$("scrim").classList.remove("open")}
+$("menuToggle").onclick=openDrawer;$("scrim").onclick=closeDrawer;$("sideLock").onclick=lock;$("topLock").onclick=lock;$("avatar").onclick=()=>navigate("profile");
+function navigate(id){if(!vault||!pages.some(p=>p[0]===id))return;route=id;closeDrawer();renderNav();render();window.scrollTo(0,0)}
+function pagehead(title,sub,action=""){return '<div class="pagehead"><div><h1>'+title+'</h1><p>'+sub+'</p></div>'+action+'</div>'}
+function button(label,act,cls="btn"){return '<button class="'+cls+'" data-act="'+act+'">'+label+'</button>'}
+function empty(text,act,label){return '<div class="empty"><span class="glyph" aria-hidden="true">＋</span><span>'+text+'</span>'+(act?button(label,act,"btn secondary"):"")+'</div>'}
+function card(title,body,action="",cls="span12"){return '<section class="card '+cls+'"><div class="card-head"><h2>'+title+'</h2>'+action+'</div>'+body+'</section>'}
+function metric(label,value,caption){return '<div class="card span4"><div class="mini-label">'+label+'</div><div class="metric">'+value+'</div><div class="metric-caption">'+caption+'</div></div>'}
+function list(content){return '<div class="list">'+content+'</div>'}
+function taskItem(t,compact=false){let late=!t.done&&t.due&&t.due<today();return '<div class="item '+(t.done?"done":"")+'"><button class="checkbox '+(t.done?"checked":"")+'" data-act="toggle-task" data-id="'+esc(t.id)+'" aria-label="'+(t.done?"Aufgabe wieder öffnen":"Aufgabe erledigen")+'" aria-pressed="'+!!t.done+'">'+(t.done?"✓":"")+'</button><div class="body"><strong>'+esc(t.title)+'</strong><div class="meta">'+esc(fmtDate(t.due))+' · '+esc(t.category||"Alltag")+(linkedGoal(t)?" · Ziel: "+esc(linkedGoal(t).title):"")+'</div>'+(!compact&&t.description?'<div class="detail">'+esc(t.description)+'</div>':"")+'</div>'+(late?'<span class="pill warn">Überfällig</span>':t.priority==="hoch"?'<span class="pill warn">Wichtig</span>':"")+(compact?"":editControls("task",t.id))+'</div>'}
+function editControls(kind,id){return '<div class="actions"><button class="iconbtn" aria-label="Bearbeiten" data-act="edit-'+kind+'" data-id="'+esc(id)+'">✎</button><button class="iconbtn" aria-label="Löschen" data-act="delete-'+kind+'" data-id="'+esc(id)+'">×</button></div>'}
+function goalItem(g){let p=toInt(g.progress,0,100);return '<div class="item"><div class="body"><strong>'+esc(g.title)+'</strong><div class="meta">'+esc(g.category||"Persönlich")+' · '+esc(fmtDate(g.due))+' · '+p+' % · '+vault.tasks.filter(t=>t.goalId===g.id&&!t.done).length+' offene Aufgaben</div><div class="progress" role="progressbar" aria-valuenow="'+p+'" aria-valuemax="100" aria-label="Fortschritt"><span style="width:'+p+'%"></span></div>'+(g.description?'<div class="detail">'+esc(g.description)+'</div>':"")+'</div>'+editControls("goal",g.id)+'</div>'}
+function sortTasks(a){return [...a].sort((a,b)=>(a.done-b.done)||((a.due||"9999").localeCompare(b.due||"9999"))||((b.priority==="hoch")-(a.priority==="hoch")))}
+function financeSummary(){const inc=vault.finances.filter(x=>x.type==="income").reduce((s,x)=>s+Number(x.cents||0),0),out=vault.finances.filter(x=>x.type==="expense").reduce((s,x)=>s+Number(x.cents||0),0);return {inc:inc/100,out:out/100,net:(inc-out)/100}}
+function render(){
+ if(!vault)return;
+ $("sectionLabel").textContent=pages.find(x=>x[0]===route)?.[2]||"";
+ $("dateLabel").textContent=new Intl.DateTimeFormat("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+ $("avatar").textContent=(vault.profile.name.trim().slice(0,1)||"E").toUpperCase();
+ let html="";
+ if(route==="home"){
+ const t=vault.tasks.filter(x=>!x.done),due=sortTasks(t.filter(x=>x.due&&x.due<=today())),up=planTasks().slice(0,4).map(x=>x.task),g=vault.goals.filter(x=>Number(x.progress)<100);let name=vault.profile.name.trim().split(/\s+/)[0];
+ html='<div class="grid"><section class="hero span12 card"><div><div class="eyebrow">Dein persönlicher Raum</div><h1>Hallo'+(name?", "+esc(name):"")+'.</h1><p>Was ist dir heute wichtig? Organisiere deinen Alltag und behalte deine Ziele selbst in der Hand.</p></div><div class="page-shortcuts">'+button("＋ Aufgabe","new-task")+button("Kompass öffnen","nav-assistant","btn outline")+'</div></section></div><div class="grid metrics" style="margin-top:16px">'+metric("Fällige Aufgaben",due.length,"Heute und überfällig")+metric("Aktive Ziele",g.length,"In Arbeit")+metric("Meine Fähigkeiten",vault.skills.length,"In deinem privaten Profil")+'</div><div class="grid" style="margin-top:16px">'+card("Deine nächsten Aufgaben",up.length?list(up.map(x=>taskItem(x,true)).join("")):empty("Noch keine offenen Aufgaben.","new-task","Erste Aufgabe hinzufügen"),button("Alle Aufgaben","nav-tasks","linkbtn"),"span7")+card("Deine Ziele",g.length?list(g.slice(0,3).map(goalItem).join("")):empty("Was möchtest du erreichen?","new-goal","Ziel festlegen"),button("Alle Ziele","nav-goals","linkbtn"),"span5") + card("Dein privates Profil",'<p class="muted">'+(vault.profile.name||vault.profile.occupation?"Dein Profil ist lokal gespeichert. Du bestimmst, welche Angaben du im Vernetzungsbereich exportierst.":"Hinterlege freiwillig, was dich ausmacht und welche Fähigkeiten du anbieten möchtest.")+'</p><div class="actions" style="margin-top:14px">'+button("Profil bearbeiten","nav-profile","btn secondary")+button("Fähigkeiten","nav-skills","btn outline")+'</div>',"","span6")+card("Sicherheit",'<div class="notice">Deine persönlichen Einträge bleiben in diesem Browser verschlüsselt gespeichert. Kein Nutzerkonto und kein Datenserver.</div><div class="actions" style="margin-top:12px">'+button("Sicherung erstellen","backup","btn secondary")+button("Datenschutz","nav-settings","btn outline")+'</div>',"","span6")+'</div>';
+ }else if(route==="profile"){
+ const p=vault.profile;html=pagehead("Mein Profil","Du entscheidest, welche Informationen dein Eigenraum kennen soll.")+'<div class="grid">'+card("Persönliche Angaben",'<form id="profileForm" class="form-grid">'+field("name","Name oder Spitzname",p.name)+field("occupation","Beruf oder Tätigkeit",p.occupation)+field("location","Region (freiwillig)",p.location)+field("interests","Interessen",p.interests)+area("bio","Über mich",p.bio)+area("values","Werte und was mir wichtig ist",p.values)+'<div class="full formfoot"><button class="btn" type="submit">Profil speichern</button></div></form>',"","span8")+card("Deine Daten",'<div class="stack"><div class="notice">Dieses Profil ist nicht öffentlich sichtbar. Es gibt keine automatische Veröffentlichung.</div><p class="muted">Wenn du anderen Menschen etwas über dich mitteilen willst, wähle einzelne Angaben im Bereich Vernetzung aus.</p>'+button("Freigabe vorbereiten","nav-connections","btn secondary")+'</div>',"","span4")+'</div>';
+ }else if(route==="tasks"){
+ let chosen=sortTasks(vault.tasks.filter(x=>filter==="all"||filter==="open"&&!x.done||filter==="done"&&x.done||filter==="today"&&!x.done&&x.due&&x.due<=today()));
+ html=pagehead("Aufgaben","Plane deinen Tag und setze eigene Prioritäten.",button("＋ Aufgabe","new-task"))+'<section class="card"><div class="filters">'+[["open","Offen"],["today","Heute & überfällig"],["done","Erledigt"],["all","Alle"]].map(([id,t])=>'<button class="filter '+(id===filter?"active":"")+'" data-act="filter" data-id="'+id+'">'+t+'</button>').join("")+'</div>'+(chosen.length?list(chosen.map(t=>taskItem(t)).join("")):empty("Keine Aufgaben in dieser Ansicht.","new-task","Aufgabe hinzufügen"))+'</section>';
+ }else if(route==="goals"){
+ html=pagehead("Ziele","Von kleinen Veränderungen bis zu großen Lebensplänen.",button("＋ Ziel","new-goal"))+'<section class="card">'+(vault.goals.length?list(vault.goals.map(goalItem).join("")):empty("Noch keine Ziele festgelegt.","new-goal","Erstes Ziel anlegen"))+'</section>';
+ }else if(route==="skills"){
+ html=pagehead("Fähigkeiten","Was kannst du? Was möchtest du lernen oder anbieten?",button("＋ Fähigkeit","new-skill"))+'<div class="grid">'+card("Meine Fähigkeiten",vault.skills.length?list(vault.skills.map(s=>'<div class="item"><div class="body"><strong>'+esc(s.name)+'</strong><div class="meta">'+esc(s.category)+' · '+esc(s.level)+'</div>'+(s.description?'<div class="detail">'+esc(s.description)+'</div>':"")+'</div>'+(s.available?'<span class="pill">Anbietbar</span>':"")+editControls("skill",s.id)+'</div>').join("")):empty("Noch keine Fähigkeiten eingetragen.","new-skill","Fähigkeit hinzufügen"),"","span8")+card("Dein Potenzial",'<p class="muted">Eine als anbietbar markierte Fähigkeit wird nicht automatisch geteilt. Du kannst sie später bewusst in eine Kontaktkarte aufnehmen.</p><div style="margin-top:14px">'+button("Kontaktkarte erstellen","nav-connections","btn secondary")+'</div>',"","span4")+'</div>';
+ }else if(route==="notes"){
+ html=pagehead("Notizen","Gedanken, Rezepte, Ideen und persönliche Erinnerungen.",button("＋ Notiz","new-note"))+'<section class="card">'+(vault.notes.length?list(vault.notes.map(n=>'<div class="item"><div class="body"><strong>'+esc(n.title)+'</strong><div class="meta">'+esc(n.category)+'</div><div class="detail">'+esc(n.text)+'</div></div>'+editControls("note",n.id)+'</div>').join("")):empty("Dein Gedächtnis ist noch leer.","new-note","Erste Notiz hinzufügen"))+'</section>';
+ }else if(route==="finance"){
+ let f=financeSummary();html=pagehead("Finanzen","Ein einfacher Überblick über deine selbst erfassten Einnahmen und Ausgaben.",button("＋ Buchung","new-finance"))+'<div class="grid metrics">'+metric("Einnahmen",esc(money(f.inc)),"Alle erfassten Buchungen")+metric("Ausgaben",esc(money(f.out)),"Alle erfassten Buchungen")+metric("Differenz",esc(money(f.net)),"Einnahmen minus Ausgaben")+'</div><div class="grid" style="margin-top:16px">'+card("Buchungen",vault.finances.length?list([...vault.finances].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>'<div class="item"><div class="body"><strong>'+esc(x.title)+'</strong><div class="meta">'+esc(fmtDate(x.date))+' · '+esc(x.category)+'</div></div><strong class="'+(x.type==="income"?"green":"")+' inline-number">'+(x.type==="income"?"+":"−")+esc(money(x.cents/100))+'</strong>'+editControls("finance",x.id)+'</div>').join("")):empty("Noch keine Buchungen vorhanden.","new-finance","Buchung hinzufügen"),"","span12")+'</div>';
+ }else if(route==="connections"){
+ html=pagehead("Vernetzung","Teile nur, was du bewusst freigibst.")+'<div class="grid">'+card("Kontaktkarte erstellen",'<div class="stack"><div class="notice">Eine Kontaktkarte ist eine absichtlich unverschlüsselte Exportdatei. Sie wird nicht automatisch versendet. Prüfe den Inhalt vor der Weitergabe.</div><form id="shareForm" class="stack"><div class="mini-label">Welche Angaben möchtest du aufnehmen?</div>'+[["name","Name"],["occupation","Beruf"],["location","Region"],["skills","Als anbietbar markierte Fähigkeiten"]].map(([v,l])=>'<label class="checkrow"><input type="checkbox" name="share" value="'+v+'">'+l+'</label>').join("")+'<div class="mini-label">Vorschau</div><div class="preview" id="sharePreview">Noch keine Angaben ausgewählt.</div><label class="checkrow"><input type="checkbox" id="shareConsent">Ich bestätige, dass diese Angaben außerhalb meines Tresors lesbar sind.</label><button class="btn" id="shareSubmit" disabled type="submit">Kontaktkarte als JSON exportieren</button></form></div>',"","span7")+card("Freigabeprotokoll",vault.exports.length?list(vault.exports.slice().reverse().map(e=>'<div class="item"><div class="body"><strong>Kontaktkarte exportiert</strong><div class="meta">'+esc(new Date(e.at).toLocaleString("de-DE"))+'</div><div class="detail">'+esc(e.fields.join(", "))+'</div></div></div>').join("")):'<div class="empty">Noch keine Kontaktkarte exportiert.</div>',"","span5")+card("Vernetzung mit anderen",'<p class="muted">Automatische Vermittlung zwischen Personen ist in dieser Version nicht enthalten. Die Kontaktkarte ist das erste, bewusst freigegebene Austauschformat. Dein vollständiges Profil bleibt privat.</p>',"","span12")+'</div>';
+ }else if(route==="devices"){
+ html=pagehead("Geräte","Halte deine Geräte und Systeme an einem Ort fest.",button("＋ Gerät","new-device"))+'<div class="grid">'+card("Geräteübersicht",vault.devices.length?list(vault.devices.map(d=>'<div class="item"><div class="body"><strong>'+esc(d.name)+'</strong><div class="meta">'+esc(d.category)+'</div>'+(d.description?'<div class="detail">'+esc(d.description)+'</div>':"")+'</div><span class="pill neutral">Erfasst</span>'+editControls("device",d.id)+'</div>').join("")):empty("Noch keine Geräte erfasst.","new-device","Gerät hinzufügen"),"","span8")+card("Smart Home",'<div class="notice">Eigenraum steuert noch keine Geräte. Die Liste dient als privates Inventar. Spätere Integrationen sollen nach lokaler Freigabe und möglichst ohne Cloud arbeiten.</div>',"","span4")+'</div>';
+ }else if(route==="assistant"){
+ html=compassPage();
+ }else if(route==="settings"){
+ html=pagehead("Einstellungen","Eigenraum 0.3 · Sicherheit und Datenkontrolle")+'<div class="grid">'+card("Sicherheit",'<div class="setting-row"><div><strong>Lokaler Tresor</strong><p class="muted">AES-256-GCM · Passwortableitung PBKDF2</p></div><span class="yn">Aktiv</span></div><div class="setting-row"><div><strong>Automatische Sperre</strong><p class="muted">Nach 10 Minuten ohne Interaktion.</p></div><span class="yn">Aktiv</span></div><div class="setting-row"><div><strong>Externe Datenübertragung</strong><p class="muted">Die App ruft keine Daten- oder KI-Schnittstellen auf.</p></div><span class="yn">Deaktiviert</span></div><div class="setting-row"><div><strong>Jetzt sperren</strong><p class="muted">Entfernt die entschlüsselten Daten aus der sichtbaren App.</p></div>'+button("Sperren","lock","btn secondary")+'</div>',"","span12")+card("Deine Daten",'<div class="setting-row"><div><strong>Verschlüsselte Sicherung</strong><p class="muted">Datei aufbewahren. Zum Öffnen ist das Tresor-Passwort erforderlich.</p></div>'+button("Exportieren","backup","btn secondary")+'</div><div class="setting-row"><div><strong>Tresor wiederherstellen</strong><p class="muted">Eine Sicherung öffnen. Nach Prüfung ersetzt sie den aktuellen Tresor.</p></div>'+button("Importieren","import","btn outline")+'</div><div class="notice warn" style="margin-top:14px">Browserdaten können vom Betriebssystem oder Browser gelöscht werden. Erstelle regelmäßig Sicherungen. Diese Software ist eine erste, noch nicht extern sicherheitsgeprüfte Version.</div>',"","span12")+card("Tresor löschen",'<div class="setting-row"><div><strong>Alle Daten dieses App-Tresors entfernen</strong><p class="muted">Nicht rückgängig zu machen. Externe Sicherungen bleiben erhalten.</p></div>'+button("Löschen","delete-vault","btn danger")+'</div>',"","span12")+'</div>';
+ }
+ $("view").innerHTML=html;bindView();if(route==="assistant"&&$("chatHistory"))$("chatHistory").scrollTop=$("chatHistory").scrollHeight;
+}
+function field(name,label,value="",type="text",extra=""){return '<div class="field"><label for="'+name+'">'+label+'</label><input id="'+name+'" name="'+name+'" type="'+type+'" value="'+esc(value)+'" maxlength="160" '+extra+'></div>'}
+function area(name,label,value="",req=false){return '<div class="field full"><label for="'+name+'">'+label+'</label><textarea id="'+name+'" name="'+name+'" maxlength="10000" '+(req?"required":"")+'>'+esc(value)+'</textarea></div>'}
+function select(name,label,options,value=""){return '<div class="field"><label for="'+name+'">'+label+'</label><select name="'+name+'" id="'+name+'">'+options.map(o=>{let [k,t]=Array.isArray(o)?o:[o,o];return '<option value="'+esc(k)+'" '+(k===value?"selected":"")+'>'+esc(t)+'</option>'}).join("")+'</select></div>'}
+function bindView(){
+ if($("profileForm"))$("profileForm").onsubmit=async e=>{e.preventDefault();Object.assign(vault.profile,Object.fromEntries(new FormData(e.target)));if(await save()){render();toast("Profil lokal gespeichert.")}};
+ if($("assistantForm"))$("assistantForm").onsubmit=e=>{e.preventDefault();answer($("assistantInput").value)};
+ if($("shareForm")){
+ const f=$("shareForm");const update=()=>{const fields=new FormData(f).getAll("share"),obj=buildCard(fields);$("sharePreview").textContent=Object.keys(obj).length?JSON.stringify(obj,null,2):"Noch keine Angaben ausgewählt oder vorhanden.";$("shareSubmit").disabled=!$("shareConsent").checked||Object.keys(obj).length===0};f.addEventListener("change",update);f.onsubmit=async e=>{e.preventDefault();const fields=new FormData(f).getAll("share"),obj=buildCard(fields);if(! $("shareConsent").checked||!Object.keys(obj).length)return;const labels={name:"Name",occupation:"Beruf",location:"Region",skills:"Fähigkeiten"};download(JSON.stringify({format:"eigenraum-contact",version:1,...obj},null,2),"Eigenraum-Kontaktkarte.json","application/json");vault.exports.push({id:uid(),at:new Date().toISOString(),fields:Object.keys(obj).map(k=>labels[k])});await save();render();toast("Kontaktkarte als Datei bereitgestellt. Nicht versendet.")};
+ }
+}
+function buildCard(fields){let obj={};for(const k of ["name","occupation","location"])if(fields.includes(k)&&vault.profile[k].trim())obj[k]=vault.profile[k];if(fields.includes("skills")){let s=vault.skills.filter(s=>s.available).map(s=>({name:s.name,category:s.category,level:s.level}));if(s.length)obj.skills=s}return obj}
+// Local, explainable retrieval and planning; no network or language model.
+const compassAreas={Beruf:"Arbeit",Persönlich:"Alltag",Beziehung:"Alltag",Finanzen:"Finanzen",Lernen:"Lernen",Gesundheit:"Gesundheit",Handwerk:"Arbeit",Digitales:"Arbeit",Rezepte:"Kochen"};
+const compassArea=x=>compassAreas[x]||x||"Alltag";
+function compassTokens(s){
+ const stop=new Set("der die das den dem des ein eine einer einem einen und oder ist sind bin ich mir mich mein meine meiner meinen du dein von für mit über auf wie was wer welche welcher welches welchen kann können soll sollte heute bitte zeige suche finde nach habe haben zum zur bei im in am an noch auch nicht mehr machen".split(" "));
+ return [...new Set(String(s??"").toLocaleLowerCase("de").match(/[\p{L}\p{N}]+/gu)?.filter(w=>w.length>=3&&!stop.has(w))||[])];
+}
+function compassEntries(){
+ const types=[["tasks","task","Aufgabe","title","description"],["goals","goal","Ziel","title","description"],["skills","skill","Fähigkeit","name","description"],["notes","note","Notiz","title","text"],["finances","finance","Buchung","title","category"],["devices","device","Gerät","name","description"]];
+ const records=types.flatMap(([key,kind,label,title,body])=>vault[key].map(item=>({kind,label,id:item.id,title:item[title],body:item[body]||"",area:compassArea(item.category),item})));
+ const profileFields=[["occupation","Beruf"],["interests","Interessen"],["values","Meine Werte"],["bio","Über mich"]];
+ return [...records,...profileFields.filter(([id])=>vault.profile[id]?.trim()).map(([id,title])=>({kind:"profile",label:"Profil",id,title,body:vault.profile[id],area:"Persönlich",item:vault.profile}))];
+}
+function compassMatches(query,entries=compassEntries()){
+ const tokens=compassTokens(query);
+ if(!tokens.length)return [];
+ return entries.map(e=>{const title=compassTokens(e.title),body=compassTokens(e.body+" "+e.area),matched=tokens.filter(t=>title.some(w=>w===t||(t.length>=4&&w.includes(t)))||body.some(w=>w===t||(t.length>=4&&w.includes(t))));return {...e,matched,score:matched.reduce((n,t)=>n+(title.some(w=>w===t||w.includes(t))?4:1),0)}}).filter(e=>e.score>0).sort((a,b)=>b.score-a.score).slice(0,8);
+}
+function linkedGoal(task){return vault.goals.find(g=>g.id===task.goalId)}
+function goalConnections(g){
+ const entries=compassEntries().filter(e=>e.kind!=="goal"&&e.kind!=="finance"&&e.kind!=="device"&&!(e.kind==="task"&&e.item.done));
+ const explicit=entries.filter(e=>e.kind==="task"&&e.item.goalId===g.id).map(e=>({...e,reason:"Von dir mit diesem Ziel verknüpft"}));
+ const inferred=compassMatches(g.title+" "+g.description,entries.filter(e=>!explicit.some(x=>x.kind===e.kind&&x.id===e.id)&&!(e.kind==="task"&&e.item.goalId&&e.item.goalId!==g.id))).map(e=>({...e,reason:"Gemeinsame Begriffe: "+e.matched.join(", ")}));
+ return [...explicit,...inferred].slice(0,4);
+}
+function planTasks(){
+ return vault.tasks.filter(t=>!t.done).map(t=>{
+  const g=linkedGoal(t), reasons=[];
+  let score=0;
+  if(t.due&&t.due<today()){score+=100;reasons.push("überfällig")}
+  else if(t.due===today()){score+=80;reasons.push("heute fällig")}
+  else if(t.due){const days=Math.round((new Date(t.due+"T12:00:00")-new Date(today()+"T12:00:00"))/86400000);if(days<=7){score+=35-days;reasons.push("innerhalb der nächsten 7 Tage")}}
+  if(t.priority==="hoch"){score+=20;reasons.push("von dir als wichtig markiert")}
+  if(g&&g.progress<100){score+=10;reasons.push("gehört zu „"+g.title+"“")}
+  return {task:t,score,reason:reasons.join(" · ")||"offene Aufgabe ohne dringende Frist"}
+ }).sort((a,b)=>b.score-a.score||(a.task.due||"9999").localeCompare(b.task.due||"9999"));
+}
+function compassAction(label,action,id,cls="btn secondary"){return '<button class="'+cls+'" data-act="'+action+'" data-id="'+esc(id)+'">'+label+'</button>'}
+function sourceRow(e,reason){return '<div class="item"><div class="body"><small>'+esc(e.label)+' · '+esc(e.area)+'</small><strong>'+esc(e.title)+'</strong>'+(reason?'<div class="meta">'+esc(reason)+'</div>':'')+(e.kind==="note"||e.kind==="profile"?'<div class="detail">'+esc(e.body.slice(0,240))+(e.body.length>240?"…":"")+'</div>':'')+'</div>'+compassAction("Öffnen",e.kind==="profile"?"nav-profile":"edit-"+e.kind,e.id,"btn outline")+'</div>'}
+function goalSuggestion(g){
+ const connections=goalConnections(g);
+ const linked=vault.tasks.filter(t=>!t.done&&t.goalId===g.id);
+ const mayDraft=!linked.length&&g.progress<100;
+ return '<section class="goal-insight"><div class="card-head"><div><strong>'+esc(g.title)+'</strong><div class="meta muted">'+g.progress+' % · '+esc(fmtDate(g.due))+'</div></div>'+compassAction("Ziel öffnen","edit-goal",g.id,"linkbtn")+'</div><div class="progress"><span style="width:'+g.progress+'%"></span></div><div class="stack" style="margin-top:12px">'+(connections.length?'<small>Passende Einträge (Vorschläge prüfen)</small>'+connections.map(e=>sourceRow(e,e.reason)).join(""):'<small>Noch keine passenden Einträge gefunden.</small>')+(mayDraft?compassAction("Nächsten Schritt entwerfen","draft-goal",g.id):'<small>'+linked.length+' offene, zugeordnete Aufgabe'+(linked.length===1?"":"n")+'</small>')+'</div></section>';
+}
+function compassPlan(){
+ const all=planTasks();
+ return all.length?'<div class="list">'+all.slice(0,5).map((p,i)=>'<div class="item"><span class="rank">'+(i+1)+'</span><div class="body"><strong>'+esc(p.task.title)+'</strong><div class="meta">'+esc(p.reason)+'</div></div>'+compassAction("Prüfen","edit-task",p.task.id,"btn outline")+'</div>').join("")+'</div>'+(all.length>5?'<small>Weitere '+(all.length-5)+' offene Aufgaben in deiner Aufgabenliste.</small>':''):'<div class="empty">Keine offenen Aufgaben. '+button("Aufgabe hinzufügen","new-task","btn secondary")+'</div>';
+}
+function compassOpportunities(){
+ const skills=vault.skills.filter(s=>s.available);
+ if(!skills.length)return '<p class="muted">Markiere freiwillig Fähigkeiten als anbietbar, um hier mögliche Schritte zur Zusammenarbeit zu sehen.</p>'+button("Fähigkeiten verwalten","nav-skills","btn secondary");
+ return '<div class="list">'+skills.slice(0,5).map(s=>'<div class="item"><div class="body"><strong>'+esc(s.name)+'</strong><small>Du hast diese Fähigkeit als anbietbar markiert. Du könntest eine Kontaktkarte vorbereiten.</small></div>'+compassAction("Ansehen","edit-skill",s.id,"btn outline")+'</div>').join("")+'</div><div class="actions">'+button("Freigabe vorbereiten","nav-connections","btn secondary")+'</div><small>Es werden keine Aufträge gesucht, Angebote veröffentlicht oder Kontakte hergestellt.</small>';
+}
+let compassQuestion="", compassResultHtml="";
+function compassAnswer(q){
+ const s=String(q).trim().toLocaleLowerCase("de");
+ const entries=compassEntries();
+ const isSearch=/^(suche|finde|zeige mir einträge|was weißt du über)\b/.test(s);
+ const result=(text,html="")=>({text,html});
+ const hits=compassMatches(q,entries);
+ if(!s)return result("Was möchtest du wissen?");
+ if(!isSearch&&/zusammenhang|verknüpf|nächsten schritt|weiterkommen|ziel/.test(s)){
+  const goals=vault.goals.filter(g=>g.progress<100);
+  const related=compassMatches(q,entries.filter(e=>e.kind==="goal")).filter(e=>e.item.progress<100).map(e=>e.item);
+  const shown=related.length?related:goals.slice(0,4);
+  return result(shown.length?"Deine aktiven Ziele und möglichen nächsten Schritte:\n"+shown.map((g,i)=>(i+1)+". "+g.title+" — "+g.progress+" %").join("\n"):"Du hast noch keine aktiven Ziele.",shown.length?shown.map(goalSuggestion).join(""):button("Ziel anlegen","new-goal","btn secondary"));
+ }
+ if(!isSearch&&/heute|tagesplan|priorität|wichtig|aufgaben|termin/.test(s)&&!/kochen|essen|rezept/.test(s)){
+  const p=planTasks(),due=p.filter(x=>x.task.due&&x.task.due<=today()).length;
+  return result(p.length?due+" heute fällige oder überfällige Aufgabe(n), "+p.length+" offen insgesamt. Hier ist ein Vorschlag nach Frist, deiner Priorität und Zielbezug.\n"+p.slice(0,5).map(x=>"• "+x.task.title).join("\n"):"Du hast keine offenen Aufgaben.",compassPlan());
+ }
+ if(!isSearch&&/anbiet|verdien|auftrag|zusammenarbeit/.test(s))return result("Hier sind mögliche Anknüpfungspunkte aus den Fähigkeiten, die du selbst als anbietbar markiert hast.",compassOpportunities());
+ if(!isSearch&&/fähigkeit|kann ich|können/.test(s)&&!/kochen|essen|rezept/.test(s)){
+  const skills=entries.filter(e=>e.kind==="skill");
+  return result(skills.length?"Deine Fähigkeiten:\n"+skills.map(e=>"• "+e.title+" ("+e.item.level+")").join("\n"):"Du hast noch keine Fähigkeiten erfasst.",skills.slice(0,8).map(e=>sourceRow(e,e.item.available?"Anbietbar markiert":"Privat")).join(""));
+ }
+ if(!isSearch&&/finanzüberblick|finanzen|einnahmen|ausgaben|geld/.test(s)){
+  const f=financeSummary();return result("Deine erfassten Buchungen:\nEinnahmen: "+money(f.inc)+"\nAusgaben: "+money(f.out)+"\nDifferenz: "+money(f.net)+"\n\nNur deine selbst erfassten Buchungen, kein Kontostand und keine Finanzberatung.",button("Buchungen öffnen","nav-finance","btn secondary"));
+ }
+ if(!isSearch&&/kochen|essen|rezept/.test(s)){
+  const recipes=entries.filter(e=>e.kind==="note"&&e.item.category==="Rezepte");
+  const matches=compassMatches(q,recipes);const shown=matches.length?matches:recipes.slice(0,5);
+  return result(shown.length?"Hier findest du deine gespeicherten Rezeptideen. Ich kenne deine aktuellen Vorräte nicht.":"Du hast noch keine Rezepte gespeichert.",shown.length?shown.map(e=>sourceRow(e,"Dein eigenes Rezept")).join(""):button("Rezept notieren","new-note","btn secondary"));
+ }
+ return result(hits.length?"Passende private Einträge (nach gemeinsamen Begriffen sortiert):\n"+hits.map((e,i)=>(i+1)+". "+e.label+": "+e.title).join("\n"):"Dazu finde ich keine passenden Einträge. Versuche ein Stichwort. Ich bin ein lokaler Such- und Planungsassistent, keine frei formulierende KI.",hits.map(e=>sourceRow(e,"Gefunden: "+e.matched.join(", "))).join(""));
+}
+/* Session-only dialogue controller. All writes still go through the ordinary entry editor. */
+let chatHistory=[], chatRefs=[], chatFocus=null, chatDraft=null, chatPending="", chatLastReason="";
+const chatCategories=["Alltag","Arbeit","Kochen","Haushalt","Lernen","Gesundheit","Finanzen","Freizeit","Sonstiges"];
+const chatGoalCategories=["Persönlich","Beruf","Finanzen","Lernen","Gesundheit","Beziehung","Sonstiges"];
+function resetConversation(){
+ chatHistory=[];chatRefs=[];chatFocus=null;chatDraft=null;chatPending="";chatLastReason="";
+ compassQuestion="";currentAssistantAnswer="";compassResultHtml="";
+}
+function localDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
+function datePlus(n,base=today()){const d=new Date(base+"T12:00:00");d.setDate(d.getDate()+n);return localDate(d)}
+function datePhrase(text,base=today()){
+ const s=text.toLocaleLowerCase("de");
+ let m=s.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
+ if(m){let y=+m[1],mo=+m[2],day=+m[3],date=new Date(y,mo-1,day,12);return {value:date.getFullYear()===y&&date.getMonth()===mo-1&&date.getDate()===day?localDate(date):null,phrase:m[0]}}
+ m=s.match(/\b(?:am\s+)?(\d{1,2})\.(\d{1,2})\.(\d{4})\b/);
+ if(m){let y=+m[3],mo=+m[2],day=+m[1],d=new Date(y,mo-1,day,12);return {value:d.getFullYear()===y&&d.getMonth()===mo-1&&d.getDate()===day?localDate(d):null,phrase:m[0]}}
+ m=s.match(/(?:^|\s)(übermorgen|morgen|heute)(?=\s|[,.!?]|$)/u);
+ if(m)return {value:datePlus({"heute":0,"morgen":1,"übermorgen":2}[m[1]],base),phrase:m[1]};
+ m=s.match(/\bin\s+(\d{1,3})\s+tagen?\b/);
+ if(m)return {value:datePlus(+m[1],base),phrase:m[0]};
+ m=s.match(/\b(?:am|nächsten)\s+(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\b/u);
+ if(m){const days=["sonntag","montag","dienstag","mittwoch","donnerstag","freitag","samstag"];const d=new Date(base+"T12:00:00");let n=(days.indexOf(m[1])-d.getDay()+7)%7;if(m[0].startsWith("nächsten")&&n===0)n=7;return {value:datePlus(n,base),phrase:m[0]}}
+ if(/^(ohne termin|kein termin|keine frist|egal)$/.test(s.trim()))return {value:"",phrase:s.trim()};
+ return null
+}
+function refOf(e){return {kind:e.kind,id:e.id}}
+function resolveRef(ref){return ref?compassEntries().find(e=>e.kind===ref.kind&&e.id===ref.id):null}
+function setRefs(entries){chatRefs=entries.slice(0,8).map(refOf);chatFocus=chatRefs.length===1?chatRefs[0]:null}
+function focusedEntry(q){
+ const s=q.toLocaleLowerCase("de");
+ let index=null;
+ const ord=s.match(/(?:^|\s)(?:das |die |den |nummer |nr\. ?)?(erste[nr]?|zweite[nr]?|dritte[nr]?|vierte[nr]?|fünfte[nr]?|[1-8])(?:\s|[.!?]|$)/u);
+ if(ord){const labels=["erste","zweite","dritte","vierte","fünfte"];index=/^\d$/.test(ord[1])?+ord[1]-1:labels.findIndex(x=>ord[1].startsWith(x))}
+ if(index!==null&&index>=0){const e=resolveRef(chatRefs[index]);if(e){chatFocus=refOf(e);return e}return null}
+ const e=resolveRef(chatFocus);return e||(chatRefs.length===1?resolveRef(chatRefs[0]):null);
+}
+function pickCategory(title,kind){
+ const s=title.toLowerCase(),area=/lernen|prüfung|schule|üben|kurs/.test(s)?"Lernen":/geld|sparen|rechnung|budget/.test(s)?"Finanzen":/arbeit|beruf|baustelle|kunde|angebot|material/.test(s)?"Arbeit":/kochen|essen|rezept/.test(s)?"Kochen":/putzen|waschen|haushalt/.test(s)?"Haushalt":"Alltag";
+ if(kind==="goal")return area==="Arbeit"?"Beruf":chatGoalCategories.includes(area)?area:"Persönlich";
+ return area;
+}
+function makeChatDraft(kind,title,opts={}){
+ const safeTitle=String(title||"").trim().slice(0,160);
+ const common={title:safeTitle};
+ let data=kind==="task"?{...common,category:opts.category||pickCategory(safeTitle,kind),due:opts.due||"",priority:opts.priority||"normal",description:opts.description||"",goalId:opts.goalId||""}:kind==="goal"?{...common,category:pickCategory(safeTitle,kind),due:opts.due||"",description:opts.description||"",progress:0}:{...common,category:opts.category||"Gedanken",text:opts.text||""};
+ chatDraft={kind,data};chatPending="";
+ return chatDraft;
+}
+function draftView(){
+ if(!chatDraft)return "";
+ const {kind,data:d}=chatDraft,label={task:"Aufgabe",goal:"Ziel",note:"Notiz"}[kind];
+ return '<div class="chat-draft"><div class="card-head"><h3>'+label+' · Entwurf</h3><span class="pill neutral">Ungespeichert</span></div><strong>'+esc(d.title||"Noch ohne Titel")+'</strong><div class="meta muted">'+esc(d.category)+(kind==="task"||kind==="goal"?" · "+esc(fmtDate(d.due)):"")+(kind==="task"?" · "+(d.priority==="hoch"?"Wichtig":"Normal"):"")+'</div>'+(d.description||d.text?'<div class="detail">'+esc((d.description||d.text).slice(0,500))+'</div>':'')+'<div class="actions">'+button("Prüfen und speichern","chat-review")+button("Verwerfen","chat-discard","btn outline")+'</div></div>';
+}
+function chatReply(text,html="",refs=null,reason=""){if(refs)setRefs(refs);chatLastReason=reason;return {text,html}}
+function chatStart(kind,title,opts={}){
+ makeChatDraft(kind,title,opts);
+ if(!chatDraft.data.title){chatPending="title";return chatReply(kind==="goal"?"Wie soll dein Ziel heißen?":kind==="note"?"Wie soll die Notiz heißen?":"Was möchtest du erledigen?")}
+ if(kind==="note"&&!chatDraft.data.text){chatPending="noteText";return chatReply("Was möchtest du in der Notiz festhalten?")}
+ if(kind==="task"&&!opts.dateProvided){chatPending="due";return chatReply("Wann möchtest du „"+chatDraft.data.title+"“ erledigen? Du kannst z. B. morgen, am Freitag oder ohne Termin antworten.",draftView())}
+ return chatReply("Hier ist dein Entwurf. Du kannst ihn noch ändern. Gespeichert wird er erst, wenn du ihn im Formular bestätigst."+(kind==="task"?" Er erscheint dann in deiner Aufgabenliste; Push-Erinnerungen gibt es noch nicht.":""),draftView())
+}
+function chatDateAndTitle(text){
+ const dt=datePhrase(text);let title=text;
+ if(dt&&dt.value!==null){const pattern=dt.phrase.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");title=title.replace(new RegExp(pattern,"i")," ").replace(/\s+/g," ").replace(/^(?:daran[, ]*|dass\s+|bitte\s+|am\s+)/i,"").replace(/^[\s,:-]+|[\s,:-]+$/g,"");}
+ return {dt,title:title.trim().replace(/^(?:daran[, ]*|dass\s+)/i,"").trim()};
+}
+function dateTasks(date,range=false){
+ const end=range?datePlus(6,date):date;
+ const entries=planTasks().filter(x=>x.task.due&&x.task.due>=date&&x.task.due<=end);
+ const rs=entries.map(x=>({kind:"task",id:x.task.id,label:"Aufgabe",title:x.task.title,body:x.task.description,area:x.task.category,item:x.task}));
+ return chatReply((range?"Für "+fmtDate(date)+" bis "+fmtDate(end):"Für "+fmtDate(date))+" hast du "+entries.length+" offene Aufgabe"+(entries.length===1?"":"n")+" mit Fälligkeitsdatum. "+(entries.length?"Hier findest du sie:":"Aufgaben ohne Frist und überfällige Einträge sind hier nicht enthalten."),entries.slice(0,8).map((x,i)=>sourceRow(rs[i],fmtDate(x.task.due)+" · "+x.reason)).join("")+(entries.length>8?button("Weitere Aufgaben","nav-tasks","btn outline"):""),rs.slice(0,8),"Die Auswahl basiert auf den eingetragenen Fälligkeitsterminen, nicht auf einem externen Kalender.");
+}
+function describeEntry(e){
+ if(!e)return chatReply("Welchen Eintrag meinst du? Nenne ihn bitte beim Namen oder wähle eine Nummer aus der letzten Ergebnisliste.");
+ setRefs([e]);
+ let info=e.label+": "+e.title;
+ if(e.kind==="goal")info+="\nFortschritt: "+e.item.progress+" % · "+fmtDate(e.item.due);
+ if(e.kind==="task")info+="\n"+(e.item.done?"Erledigt":"Offen")+" · "+fmtDate(e.item.due)+" · "+(e.item.priority==="hoch"?"Wichtig":"Normal");
+ if(e.kind==="skill")info+="\nErfahrungsstand: "+e.item.level+" · "+(e.item.available?"Anbietbar":"Privat");
+ if(e.kind==="finance")info+="\n"+money(e.item.cents/100)+" · "+(e.item.type==="income"?"Einnahme":"Ausgabe");
+ if(e.body)info+="\n\n"+e.body.slice(0,1200);
+ return chatReply(info,e.kind==="goal"?goalSuggestion(e.item):sourceRow(e,"Aus deinem privaten Eintrag"),[e],"Diese Antwort stammt aus dem von dir gespeicherten Eintrag.");
+}
+function dialogue(q){
+ const raw=String(q).trim().slice(0,500),s=raw.toLocaleLowerCase("de");
+ if(!raw)return chatReply("Was möchtest du wissen?");
+ if(/^(abbrechen|verwerfen|vergiss den entwurf|stopp)[.!]?$/.test(s)&&chatDraft){chatDraft=null;chatPending="";return chatReply("Entwurf verworfen. Es wurde nichts gespeichert.")}
+ // An explicit new command can replace the existing draft only via the discard button first.
+ const cmd=raw.match(/^(?:bitte\s+)?(?:erinnere mich(?: bitte)?|erstelle (?:mir )?(?:eine )?aufgabe|(?:neue |eine )?aufgabe(?: anlegen| erstellen)?|ich muss)(?=\s|[:,-]|$)\s*[:,-]?\s*(.*)$/i);
+ const goal=raw.match(/^(?:bitte\s+)?(?:erstelle (?:mir )?(?:ein )?ziel|neues ziel|ziel anlegen|mein ziel ist)(?=\s|[:,-]|$)\s*[:,-]?\s*(.*)$/i);
+ const note=raw.match(/^(?:bitte\s+)?(?:notiere(?: dir| mir)?|merk dir|merke dir|schreib auf|neue notiz|notiz erstellen)(?=\s|[:,-]|$)\s*[:,-]?\s*(.*)$/i);
+ if((cmd||goal||note)&&chatDraft)return chatReply("Du hast noch einen Entwurf. Prüfe oder verwirf ihn zuerst, damit nichts verloren geht.",draftView());
+ if(cmd){const {dt,title}=chatDateAndTitle(cmd[1]);return chatStart("task",title,{due:dt?.value||"",dateProvided:!!dt&&dt.value!==null})}
+ if(goal){const {dt,title}=chatDateAndTitle(goal[1]);return chatStart("goal",title,{due:dt?.value||""})}
+ if(note){const content=note[1].trim();return content?chatStart("note",content.slice(0,70),{text:content}):chatStart("note","")}
+ if(chatDraft){
+  const d=chatDraft.data;
+  if(/^(ja|ok|okay|speichern|übernehmen|prüfen|passt|fertig)[.!]?$/.test(s))return chatReply("Bitte öffne den Entwurf und bestätige ihn im Formular. Ich speichere nichts automatisch.",draftView());
+  if(chatPending==="title"){d.title=raw.slice(0,160);d.category=chatDraft.kind==="note"?"Gedanken":pickCategory(d.title,chatDraft.kind);if(chatDraft.kind==="note"){chatPending="noteText";return chatReply("Was möchtest du in der Notiz festhalten?")}if(chatDraft.kind==="task"&&!d.due){chatPending="due";return chatReply("Wann ist die Aufgabe fällig? Zum Beispiel morgen oder ohne Termin.",draftView())}chatPending="";return chatReply("Passt dieser Entwurf?",draftView())}
+  if(chatPending==="noteText"){d.text=raw;chatPending="";return chatReply("Deine Notiz ist vorbereitet.",draftView())}
+  const dt=datePhrase(raw);
+  if(chatDraft.kind!=="note"&&(chatPending==="due"||/^(?:doch |bitte )?(?:am |nächsten |heute|morgen|übermorgen|in \d+ tag|ohne termin|kein termin|\d)/u.test(s))){
+   if(!dt||dt.value===null)return chatReply("Ich konnte das Datum nicht eindeutig erkennen. Nutze z. B. morgen, am Freitag, 15.01.2027 oder ohne Termin.",draftView());
+   d.due=dt.value;chatPending="";return chatReply("Termin angepasst: "+fmtDate(d.due)+". Bitte prüfe den Entwurf.",draftView());
+  }
+  if(chatDraft.kind==="task"&&/^(?:sehr )?wichtig[.!]?$|^(?:normal|nicht wichtig)[.!]?$/.test(s)){d.priority=/^(?:sehr )?wichtig/.test(s)?"hoch":"normal";return chatReply("Priorität angepasst.",draftView())}
+  const rename=raw.match(/^(?:titel|nenne es|ändere den titel in)\s*[:,-]?\s+(.+)$/i);
+  if(rename){d.title=rename[1].trim().slice(0,160);return chatReply("Titel angepasst.",draftView())}
+ }
+ if(/^(hallo|hi|hey|guten morgen|guten tag|guten abend)[.!]?$/.test(s)){const name=vault.profile.name.trim().split(/\s+/)[0];return chatReply("Hallo"+(name?", "+name:"")+"! Möchtest du deinen Tag planen, nach gespeicherten Informationen suchen oder eine Aufgabe festhalten?")}
+ if(/^(danke|vielen dank|dankeschön)[.!]?$/.test(s))return chatReply("Gern. Was möchtest du als Nächstes angehen?");
+ if(/^(warum|wieso|weshalb)(?:\s+(?:das|diese|ist das so))?\s*[?!.]?$/.test(s))return {text:chatLastReason||"Meine Vorschläge beruhen auf deinen Einträgen, Fristen, Prioritäten und gemeinsamen Stichworten – nicht auf externen Informationen.",html:""};
+ if(/(?:was|welche|zeige|plane|habe ich).*(?:diese woche|nächste[n]? 7 tage|kommende woche|nächste woche)/.test(s)){
+  if(/7 tage/.test(s))return dateTasks(today(),true);
+  const d=new Date(today()+"T12:00:00"),monday=datePlus(-((d.getDay()+6)%7));
+  return dateTasks(/kommende|nächste/.test(s)?datePlus(7,monday):monday,true)
+ }
+ if(/(?:was|welche|zeige|plane|habe ich).*(?:morgen|übermorgen|am (?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))/.test(s)&&!/kochen|essen|rezept/.test(s)){const dt=datePhrase(s);if(dt&&dt.value)return dateTasks(dt.value)}
+ const contextMention=/\b(?:das|dazu|darauf|daraus|davon|dem|dieses ziel|diese aufgabe|erste[nr]?|zweite[nr]?|dritte[nr]?|vierte[nr]?|fünfte[nr]?|nummer [1-8])\b/i.test(s)||/^[1-8][.!]?$/.test(s);
+ if(contextMention&&/aufgabe|nächsten schritt|weiterkommen|mach daraus/.test(s)){
+  if(chatDraft)return chatReply("Du hast noch einen Entwurf. Prüfe oder verwirf ihn zuerst.",draftView());
+  const e=focusedEntry(raw);if(!e)return chatReply("Zu welchem Eintrag? Nenne den Namen oder die Nummer aus der letzten Ergebnisliste.");
+  if(e.kind==="goal")return chatStart("task",("Nächster Schritt: "+e.title).slice(0,160),{goalId:e.id,category:pickCategory(e.title,"task"),description:e.body});
+  return chatStart("task",("Bearbeiten: "+e.title).slice(0,160),{description:e.body.slice(0,10000)});
+ }
+ if((contextMention&&/erklär|zeig|details|mehr|wie weit|fortschritt|wann|was|erste|zweite|dritte|nummer/.test(s))||/^[1-8][.!]?$/.test(s))return describeEntry(focusedEntry(raw));
+ if(/wie weit|fortschritt|stand.*ziel/.test(s)){const e=focusedEntry(raw);if(e&&e.kind==="goal")return describeEntry(e)}
+ // Preserve source references in the order actually displayed, not unrelated keyword hits.
+ const all=compassEntries();
+ const result=compassAnswer(raw);
+ let refs=compassMatches(raw,all),reason="Die Suche vergleicht Wörter aus deiner Frage mit Titeln, Kategorien und gespeicherten Beschreibungen.";
+ if(/^(suche|finde|zeige mir einträge|was weißt du über)\b/.test(s)){/* ranked search order */}
+ else if(/zusammenhang|verknüpf|nächsten schritt|weiterkommen|ziel/.test(s)){const related=compassMatches(raw,all.filter(e=>e.kind==="goal"&&e.item.progress<100));refs=related.length?related:all.filter(e=>e.kind==="goal"&&e.item.progress<100).slice(0,4);reason="Die Zielübersicht nutzt Zielverknüpfungen, Fortschritt und gemeinsame Begriffe."}
+ else if(/heute|tagesplan|priorität|wichtig|aufgaben|termin/.test(s)&&!/kochen|essen|rezept/.test(s)){refs=planTasks().slice(0,5).map(x=>all.find(e=>e.kind==="task"&&e.id===x.task.id));reason="Überfällige und heute fällige Aufgaben kommen zuerst; danach werden deine Priorität und ein aktives, verknüpftes Ziel berücksichtigt."}
+ else if(/anbiet|verdien|auftrag|zusammenarbeit/.test(s)){refs=all.filter(e=>e.kind==="skill"&&e.item.available).slice(0,5);reason="Nur die von dir als anbietbar markierten Fähigkeiten werden angezeigt."}
+ else if(/fähigkeit|kann ich|können/.test(s)&&!/kochen|essen|rezept/.test(s)){refs=all.filter(e=>e.kind==="skill").slice(0,8)}
+ else if(/finanzüberblick|finanzen|einnahmen|ausgaben|geld/.test(s)){refs=[];reason="Ich addiere nur deine gespeicherten Einnahmen und Ausgaben."}
+ else if(/kochen|essen|rezept/.test(s)){const recipes=all.filter(e=>e.kind==="note"&&e.item.category==="Rezepte");const matched=compassMatches(raw,recipes);refs=matched.length?matched:recipes.slice(0,5)}
+ if(!refs.length&&!result.html&&!/finanz/.test(s))return chatReply("Dazu finde ich keine passende Information. Du kannst den Suchbegriff ändern, mir eine Notiz diktieren oder nach einem deiner Ziele fragen.","",[],reason);
+ return chatReply(result.text,result.html,refs.filter(Boolean),reason);
+}
+function chatTranscript(){
+ if(!chatHistory.length)return '<div class="chat-welcome"><div class="chat-icon">✦</div><h2>Womit kann ich dir helfen?</h2><p class="muted">Frag nach deinen Einträgen oder sag mir, was du erledigen möchtest.</p><div class="example-chips">'+button("Was ist heute wichtig?","ask-today","btn secondary")+button("Erstelle eine Aufgabe","chat-example-task","btn secondary")+button("Wie stehen meine Ziele?","ask-goals","btn secondary")+'</div></div>';
+ return chatHistory.map(m=>'<div class="chat-message '+(m.role==="user"?"chat-user":"chat-bot")+'"><span class="chat-who">'+(m.role==="user"?"Du":"Kompass")+'</span><div class="chat-bubble">'+esc(m.text)+'</div></div>').join("");
+}
+function refreshChat(scroll=true){
+ if($("chatHistory")){$("chatHistory").innerHTML=chatTranscript();if(scroll)$("chatHistory").scrollTop=$("chatHistory").scrollHeight}
+ if($("assistantSources"))$("assistantSources").innerHTML=(chatDraft?draftView():compassResultHtml);
+ if($("assistantAnswer"))$("assistantAnswer").textContent=currentAssistantAnswer;
+ if($("chatClear"))$("chatClear").disabled=!chatHistory.length&&!chatDraft;
+}
+function appendChat(role,text){chatHistory.push({role,text});if(chatHistory.length>24)chatHistory.splice(0,chatHistory.length-24)}
+function answer(q){
+ if(!vault||locking)return;
+ const text=String(q).trim().slice(0,500);if(!text)return;
+ compassQuestion=text;appendChat("user",text);
+ const r=dialogue(text);currentAssistantAnswer=r.text;compassResultHtml=r.html;appendChat("assistant",r.text);
+ if($("assistantInput"))$("assistantInput").value="";
+ refreshChat();
+}
+function reviewChatDraft(){
+ if(!chatDraft)return;
+ const draft=chatDraft;
+ if(!draft.data.title){toast("Bitte zuerst einen Titel angeben.",true);return}
+ edit(draft.kind,null,{...draft.data},()=>{if(chatDraft===draft){chatDraft=null;chatPending="";compassResultHtml="";currentAssistantAnswer="Dein Eintrag wurde lokal gespeichert.";appendChat("assistant",currentAssistantAnswer);refreshChat()}});
+}
+function discardChatDraft(){
+ if(!chatDraft)return;chatDraft=null;chatPending="";compassResultHtml="";currentAssistantAnswer="Entwurf verworfen. Nichts wurde gespeichert.";appendChat("assistant",currentAssistantAnswer);refreshChat()
+}
+function clearChat(){resetConversation();refreshChat();if($("assistantInput"))$("assistantInput").value=""}
+function compassPage(){
+ const active=vault.goals.filter(g=>g.progress<100).sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999"));
+ return pagehead("Kompass","Dein Gesprächs-, Such- und Planungsassistent.")+'<div class="grid">'+
+ card("Gespräch",'<div class="chat-layout"><div id="chatHistory" class="chat-history" role="log" aria-live="polite" aria-label="Gesprächsverlauf">'+chatTranscript()+'</div><div id="assistantAnswer" class="sr" aria-hidden="true">'+esc(currentAssistantAnswer)+'</div><div id="assistantSources" class="stack">'+(chatDraft?draftView():compassResultHtml)+'</div><form id="assistantForm" class="inputrow chat-input"><input id="assistantInput" required maxlength="500" autocomplete="off" spellcheck="false" placeholder="Nachricht schreiben …" aria-label="Nachricht an Kompass"><button class="btn" type="submit">Senden</button></form><div class="page-shortcuts">'+button("Heute planen","ask-today","btn secondary")+button("Ziele","ask-goals","btn secondary")+button("Rezepte","ask-recipes","btn secondary")+button("Finanzen","ask-finance","btn secondary")+button("Zusammenarbeit","ask-opportunities","btn secondary")+'</div></div>','<button id="chatClear" class="linkbtn" data-act="chat-clear" '+(!chatHistory.length&&!chatDraft?"disabled":"")+'>Verlauf löschen</button>',"span8")+
+ card("Privat auf diesem Gerät",'<div class="stack"><div class="notice">Kein externer KI-Dienst. Kein Datentransfer.</div><p class="muted">Der Kompass verwendet lokale Regeln, Stichworte und den aktuellen Gesprächskontext. Er ist noch kein frei formulierendes Sprachmodell.</p><div class="divider"></div><small>Versuche: „Erinnere mich morgen daran, Material zu bestellen.“ Oder: „Suche BWL“ und anschließend „Zeig mir das erste“.</small><small>Gespräch und Entwürfe werden beim Sperren verworfen. Nur ausdrücklich gespeicherte Einträge bleiben im verschlüsselten Tresor. Erinnerungen sind Aufgaben mit Datum, keine Push-Nachrichten.</small></div>',"","span4")+
+ card("Dein Tagesfokus",'<div class="stack">'+compassPlan()+'</div>',button("Aufgaben","nav-tasks","linkbtn"),"span12")+
+ card("Ziele & Zusammenhänge",active.length?'<div class="stack">'+active.slice(0,4).map(goalSuggestion).join("")+(active.length>4?button("Alle Ziele anzeigen","nav-goals","btn outline"):"")+'</div>':empty("Lege ein Ziel an, um passende Aufgaben, Notizen und Fähigkeiten zu finden.","new-goal","Ziel anlegen"),"","span12")+'</div>';
+}
+function draftGoal(id){
+ const g=vault.goals.find(g=>g.id===id&&g.progress<100);if(!g)return;
+ const category=compassArea(g.category);
+ const allowed=["Alltag","Arbeit","Kochen","Haushalt","Lernen","Gesundheit","Finanzen","Freizeit","Sonstiges"];
+ edit("task",null,{title:("Nächster Schritt: "+g.title).slice(0,160),description:g.description?("Deine Zielbeschreibung / Idee: "+g.description).slice(0,10000):"Überlege, welcher kleine und konkrete Schritt dich diesem Ziel näherbringt.",category:allowed.includes(category)?category:"Alltag",goalId:g.id,due:"",priority:"normal"});
+}
+const configs={
+ task:{list:"tasks",label:"Aufgabe",form:x=>field("title","Aufgabe",x.title,"text","required")+select("category","Lebensbereich",["Alltag","Arbeit","Kochen","Haushalt","Lernen","Gesundheit","Finanzen","Freizeit","Sonstiges"],x.category||"Alltag")+field("due","Fällig am",x.due,"date")+select("priority","Priorität",[["normal","Normal"],["hoch","Wichtig"]],x.priority||"normal")+select("goalId","Zugehöriges Ziel (optional)",[["","Kein Ziel"],...vault.goals.map(g=>[g.id,g.title])],x.goalId||"")+area("description","Notizen",x.description)},
+ goal:{list:"goals",label:"Ziel",form:x=>field("title","Ziel",x.title,"text","required")+select("category","Lebensbereich",["Persönlich","Beruf","Finanzen","Lernen","Gesundheit","Beziehung","Sonstiges"],x.category||"Persönlich")+field("due","Zieldatum",x.due,"date")+field("progress","Fortschritt in %",x.progress??0,"number",'min="0" max="100" step="1" required')+area("description","Nächster Schritt / Beschreibung",x.description)},
+ skill:{list:"skills",label:"Fähigkeit",form:x=>field("name","Fähigkeit",x.name,"text","required")+select("category","Bereich",["Handwerk","Digitales","Organisation","Kreativ","Soziales","Haushalt","Sprachen","Sonstiges"],x.category||"Handwerk")+select("level","Erfahrungsstand",["Einsteiger","Grundkenntnisse","Erfahren","Fachkraft","Experte"],x.level||"Erfahren")+area("description","Erfahrung / Beschreibung",x.description)+'<label class="checkrow full"><input name="available" type="checkbox" '+(x.available?"checked":"")+'> Ich wäre bereit, diese Fähigkeit anderen anzubieten.</label>'},
+ note:{list:"notes",label:"Notiz",form:x=>field("title","Titel",x.title,"text","required")+select("category","Kategorie",["Gedanken","Ideen","Rezepte","Arbeit","Lernen","Erinnerungen","Sonstiges"],x.category||"Gedanken")+area("text","Inhalt",x.text,true)},
+ finance:{list:"finances",label:"Buchung",form:x=>field("title","Bezeichnung",x.title,"text","required")+select("type","Art",[["income","Einnahme"],["expense","Ausgabe"]],x.type||"expense")+field("amount","Betrag in Euro",x.cents!==undefined?x.cents/100:"","number",'min="0.01" max="999999999" step="0.01" required')+field("date","Datum",x.date||today(),"date","required")+select("category","Kategorie",["Sonstiges","Gehalt","Wohnen","Lebensmittel","Mobilität","Freizeit","Verträge","Sparen","Arbeit"],x.category||"Sonstiges")},
+ device:{list:"devices",label:"Gerät",form:x=>field("name","Gerätename",x.name,"text","required")+select("category","Gerätetyp",["Smart Home","Smartphone","Computer","Audio / TV","Haushalt","Sonstiges"],x.category||"Smart Home")+area("description","Beschreibung / lokale Hinweise",x.description)}
+};
+function showModal(title,content){$("modalTitle").textContent=title;$("modalBody").innerHTML=content;$("modalBackdrop").hidden=false;const f=$("modalBody").querySelector("input,button,textarea,select");setTimeout(()=>f?.focus(),30)}
+function closeModal(){modalKind=null;$("modalBackdrop").hidden=true;$("modalBody").innerHTML=""}
+$("modalClose").onclick=closeModal;$("modalBackdrop").onclick=e=>{if(e.target===$("modalBackdrop"))closeModal()};document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeDrawer()}});
+function edit(kind,id,draft={},afterSave=null){const c=configs[kind];if(!c)return;const item=id?vault[c.list].find(x=>x.id===id):draft;if(!item)return;modalKind=kind;showModal(c.label+(id?" bearbeiten":Object.keys(draft).length?" · Vorschlag prüfen":" hinzufügen"),'<form id="entryForm" class="form-grid">'+c.form(item)+'<div class="formfoot full"><button type="button" class="btn outline" id="cancelEntry">Abbrechen</button><button class="btn" type="submit">Speichern</button></div></form>');$("cancelEntry").onclick=closeModal;$("entryForm").onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),b=e.target.querySelector("button[type=submit]");for(let k of Object.keys(d))if(typeof d[k]==="string")d[k]=d[k].trim();if((d.title!==undefined&&!d.title)||(d.name!==undefined&&!d.name)){toast("Bitte einen Namen oder Titel eingeben.",true);return}if(kind==="finance"){d.cents=Math.round(Number(d.amount)*100);if(!Number.isSafeInteger(d.cents)||d.cents<=0)return;delete d.amount}if(kind==="goal")d.progress=toInt(d.progress,0,100);if(kind==="skill")d.available=!!d.available;if(kind==="task"){d.done=item.done||false;if(d.goalId&&!vault.goals.some(g=>g.id===d.goalId))d.goalId="";}const obj={...item,...d,id:id||uid()};if(id){const i=vault[c.list].findIndex(x=>x.id===id);vault[c.list][i]=obj}else vault[c.list].push(obj);b.disabled=true;const ok=await save();closeModal();if(ok&&afterSave)afterSave();render();if(ok)toast(c.label+" gespeichert.")}}
+function remove(kind,id){const c=configs[kind];if(!c)return;showModal(c.label+" löschen?",'<div class="stack"><p>Dieser Eintrag wird aus deinem Tresor entfernt.</p><div class="formfoot"><button class="btn outline" id="cancelRemove">Abbrechen</button><button class="btn danger" id="confirmRemove">Löschen</button></div></div>');$("cancelRemove").onclick=closeModal;$("confirmRemove").onclick=async()=>{vault[c.list]=vault[c.list].filter(x=>x.id!==id);if(kind==="goal")for(const t of vault.tasks)if(t.goalId===id)t.goalId="";const ok=await save();closeModal();render();if(ok)toast("Eintrag gelöscht.")}}
+function download(text,name,type){const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+async function backup(){if(!vault)return;await saving;try{const fresh=await seal(vault,cryptoKey,unb64(record.salt));download(JSON.stringify(fresh,null,2),"Eigenraum-Tresor-"+today()+".json","application/json");toast("Verschlüsselte Sicherung als Datei bereitgestellt.")}catch{toast("Sicherung fehlgeschlagen.",true)}}
+function openImport(){if(!globalThis.crypto?.subtle||!canUseStorage())return;showModal("Verschlüsselte Sicherung öffnen",'<form class="stack" id="importForm"><div class="notice warn">'+(appStorage()?"Bei erfolgreicher Wiederherstellung wird der vorhandene Tresor ersetzt. Sichere ihn vorher, wenn du ihn behalten möchtest.":"Deine Sicherung wird ausschließlich auf diesem Gerät geöffnet.")+'</div><div class="field"><label for="backupFile">Eigenraum-Tresordatei (JSON)</label><input type="file" id="backupFile" accept=".json,application/json" required></div><div class="field"><label for="importPassword">Passwort der Sicherung</label><input id="importPassword" type="password" required autocomplete="off"></div>'+(appStorage()?'<label class="checkrow"><input id="replaceConsent" type="checkbox" required> Vorhandenen Tresor ersetzen</label>':"")+'<div id="importError" class="notice error" hidden></div><button class="btn" type="submit">Sicherung prüfen und wiederherstellen</button></form>');$("importForm").onsubmit=async e=>{e.preventDefault();let b=e.target.querySelector("button"),err=$("importError");b.disabled=true;err.hidden=true;try{const file=$("backupFile").files[0];if(!file||file.size>15000000)throw Error("Sicherung fehlt oder ist zu groß.");const r=validateRecord(JSON.parse(await file.text()));const opened=await openRecord(r,$("importPassword").value);await saving;localStorage.setItem(KEY,JSON.stringify(r));vault=opened.data;cryptoKey=opened.key;record=r;closeModal();showApp();toast("Tresor wiederhergestellt.")}catch(error){err.textContent="Wiederherstellung fehlgeschlagen. Prüfe Dateiformat und Passwort.";err.hidden=false;b.disabled=false}}}
+function deleteVault(){showModal("Tresor endgültig löschen",'<form id="deleteVaultForm" class="stack"><div class="notice warn">Hiermit werden alle Einträge im lokalen Tresor entfernt. Erstelle vorher eine verschlüsselte Sicherung.</div><div class="field"><label for="deleteConfirm">Tippe LÖSCHEN zur Bestätigung</label><input id="deleteConfirm" required autocomplete="off"></div><button class="btn danger" type="submit">Alle lokalen Tresordaten löschen</button></form>');$("deleteVaultForm").onsubmit=async e=>{e.preventDefault();if($("deleteConfirm").value!=="LÖSCHEN"){toast("Bestätigung stimmt nicht überein.",true);return}await saving;try{localStorage.removeItem(KEY);vault=null;cryptoKey=null;record=null;saveFailure=false;clearTimeout(inactivityTimer);closeModal();showAuth();toast("Lokaler Tresor gelöscht.")}catch{toast("Löschen fehlgeschlagen.",true)}}}
+document.addEventListener("click",async e=>{const n=e.target.closest("[data-nav]");if(n){navigate(n.dataset.nav);return}const b=e.target.closest("[data-act]");if(!b||!vault||locking)return;const a=b.dataset.act,id=b.dataset.id;if(a.startsWith("nav-"))navigate(a.slice(4));else if(a.startsWith("new-"))edit(a.slice(4));else if(a.startsWith("edit-"))edit(a.slice(5),id);else if(a.startsWith("delete-")&&a!=="delete-vault")remove(a.slice(7),id);else if(a==="toggle-task"){const t=vault.tasks.find(t=>t.id===id);if(t){t.done=!t.done;render();await save()}}else if(a==="filter"){filter=id;render()}else if(a==="backup")backup();else if(a==="import")openImport();else if(a==="lock")lock();else if(a==="delete-vault")deleteVault();else if(a==="draft-goal")draftGoal(id);else if(a==="chat-review")reviewChatDraft();else if(a==="chat-discard")discardChatDraft();else if(a==="chat-clear")clearChat();else if(a==="chat-example-task")answer("Erstelle eine Aufgabe");else if(a.startsWith("ask-"))answer({opportunities:"Welche Fähigkeiten kann ich anbieten?",recipes:"Was kann ich kochen?",today:"Was ist heute wichtig?",goals:"Wie stehen meine Ziele?",skills:"Welche Fähigkeiten habe ich?",finance:"Finanzüberblick"}[a.slice(4)]||"")});
+window.addEventListener("storage",e=>{if(e.key===KEY&&vault&&!locking){toast("Tresor wurde in einem anderen Fenster verändert. Änderungen hier bitte nicht fortsetzen; sichere bei Bedarf deine Daten.",true)}});
+showAuth();
+if(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"){if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});}
+</script>
+</body>
+</html>

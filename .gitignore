@@ -1,0 +1,5 @@
+Eigenraum-Tresor-*.json
+Eigenraum-Kontaktkarte*.json
+.env*
+node_modules/
+.DS_Store
